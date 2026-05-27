@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Hub 路 涓汉鏃ュ父鍔╂墜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   Daily Hub 路 Design System v2.0
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+
+/* 鈹€鈹€鈹€ CSS Variables 鈹€鈹€鈹€ */
+:root {
+  /* Surface & Background */
+  --bg: oklch(0.985 0.002 95);
+  --surface: oklch(1 0 0);
+  --surface2: oklch(0.97 0.005 95);
+  --surface3: oklch(0.94 0.008 95);
+
+  /* Text */
+  --text: oklch(0.22 0.01 85);
+  --text2: oklch(0.46 0.02 85);
+  --text3: oklch(0.66 0.02 85);
+
+  /* Border & Divider */
+  --border: oklch(0.87 0.015 85);
+  --border-light: oklch(0.92 0.01 85);
+
+  /* Primary Brand */
+  --accent: oklch(0.52 0.15 250);
+  --accent-hover: oklch(0.48 0.16 250);
+  --accent-light: oklch(0.52 0.15 250 / 0.08);
+  --accent-glow: oklch(0.52 0.15 250 / 0.22);
+
+  /* Legacy accent aliases (for JS compatibility) */
+  --accent2: oklch(0.58 0.14 30);
+  --accent3: oklch(0.52 0.15 155);
+  --accent4: oklch(0.52 0.13 295);
+  --accent5: oklch(0.58 0.13 45);
+
+  /* Module Identity Colors */
+  --mod-todo: oklch(0.52 0.15 250);
+  --mod-acct: oklch(0.52 0.15 155);
+  --mod-cal: oklch(0.52 0.13 295);
+  --mod-sleep: oklch(0.58 0.13 45);
+  --mod-ai: oklch(0.52 0.15 195);
+  --mod-home: oklch(0.58 0.12 70);
+  --mod-study: oklch(0.48 0.12 260);
+  --mod-relax: oklch(0.58 0.12 350);
+  --mod-gallery: oklch(0.58 0.14 30);
+  --mod-life: oklch(0.52 0.14 80);
+  --mod-address: oklch(0.5 0.12 120);
+
+  /* Status Colors */
+  --success: oklch(0.52 0.15 155);
+  --warning: oklch(0.62 0.13 55);
+  --error: oklch(0.52 0.16 25);
+
+  /* Shadows 鈥?layered for depth */
+  --shadow-xs: 0 1px 1px oklch(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.05), 0 1px 1px oklch(0 0 0 / 0.03);
+  --shadow: 0 1px 3px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-md: 0 4px 8px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
+  --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.08), 0 4px 10px oklch(0 0 0 / 0.04);
+  --shadow-xl: 0 16px 40px oklch(0 0 0 / 0.1), 0 6px 16px oklch(0 0 0 / 0.05);
+
+  /* Radius */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+
+  /* Transitions 鈥?standard easing */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Navbar */
+  --navbar-h: 50px;
+}
+
+/* 鈹€鈹€鈹€ Dark Theme 鈹€鈹€鈹€ */
+[data-theme=dark] {
+  --bg: oklch(0.155 0.005 85);
+  --surface: oklch(0.195 0.006 85);
+  --surface2: oklch(0.225 0.007 85);
+  --surface3: oklch(0.255 0.008 85);
+
+  --text: oklch(0.93 0.005 85);
+  --text2: oklch(0.62 0.008 85);
+  --text3: oklch(0.44 0.008 85);
+
+  --border: oklch(0.275 0.01 85);
+  --border-light: oklch(0.24 0.01 85);
+
+  --accent: oklch(0.6 0.15 250);
+  --accent-hover: oklch(0.64 0.14 250);
+  --accent-light: oklch(0.52 0.15 250 / 0.12);
+  --accent-glow: oklch(0.52 0.15 250 / 0.28);
+
+  --shadow-xs: 0 1px 1px oklch(0 0 0 / 0.15);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.2), 0 1px 1px oklch(0 0 0 / 0.12);
+  --shadow: 0 1px 3px oklch(0 0 0 / 0.25), 0 1px 2px oklch(0 0 0 / 0.15);
+  --shadow-md: 0 4px 8px oklch(0 0 0 / 0.3), 0 2px 4px oklch(0 0 0 / 0.18);
+  --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.35), 0 4px 10px oklch(0 0 0 / 0.2);
+  --shadow-xl: 0 16px 40px oklch(0 0 0 / 0.4), 0 6px 16px oklch(0 0 0 / 0.25);
+}
+
+/* 鈹€鈹€鈹€ Reset & Base 鈹€鈹€鈹€ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:clamp(13px, 1.05vw, 15px)}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.55}
+::selection{background:var(--accent-light);color:var(--accent)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--text3);border-radius:var(--radius-full)}
+::-webkit-scrollbar-thumb:hover{background:var(--text2)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   LAYOUT
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+
+/* 鈹€鈹€鈹€ Top Navbar 鈹€鈹€鈹€ */
+.top-navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--navbar-h);
+  background:oklch(1 0 0 / 0.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-light);
+  box-shadow:var(--shadow-xs);
+  display:flex;align-items:center;padding:0 clamp(8px,2vw,20px);
+  z-index:150;gap:0;
+}
+[data-theme=dark] .top-navbar{background:oklch(0.19 0.006 85 / 0.88)}
+
+.navbar-logo{
+  display:flex;align-items:center;gap:8px;font-family:var(--font-serif);
+  font-size:clamp(0.95rem,1vw,1.1rem);font-weight:700;color:var(--text);
+  white-space:nowrap;user-select:none;flex-shrink:0;padding-right:14px;
+  letter-spacing:-.01em;transition:opacity var(--transition-fast);
+}
+.navbar-logo:hover{opacity:.82}
+.navbar-logo-dot{
+  width:11px;height:11px;border-radius:3px;background:var(--accent);
+  flex-shrink:0;animation:logoPulse 4s var(--ease) infinite;
+}
+@keyframes logoPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.88)}}
+
+.navbar-nav{
+  flex:1;display:flex;align-items:center;gap:3px;
+  overflow-x:auto;overflow-y:hidden;padding:0 6px;
+  -ms-overflow-style:none;scrollbar-width:none;
+  mask-image:linear-gradient(to right,transparent 0,black 10px,black calc(100% - 10px),transparent 100%);
+}
+.navbar-nav::-webkit-scrollbar{display:none}
+
+.navbar-nav-item{
+  display:flex;align-items:center;gap:6px;padding:6px 13px;
+  border-radius:var(--radius-sm);cursor:pointer;font-size:clamp(0.74rem,0.9vw,0.82rem);
+  color:var(--text2);transition:all var(--transition);
+  border:none;background:none;white-space:nowrap;
+  font-family:var(--font-sans);position:relative;flex-shrink:0;
+  font-weight:400;letter-spacing:.01em;
+}
+.navbar-nav-item:hover{
+  background:var(--surface2);color:var(--text);
+  transform:translateY(-1px);
+}
+.navbar-nav-item:active{transform:translateY(0) scale(.97)}
+.navbar-nav-item:focus-visible{
+  outline:2px solid var(--accent);outline-offset:-2px;
+  border-radius:var(--radius-sm);
+}
+.navbar-nav-item.active{
+  background:var(--accent-light);color:var(--accent);font-weight:600;
+}
+.navbar-nav-item.active::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:55%;height:3px;border-radius:var(--radius-xs) var(--radius-xs) 0 0;
+  background:var(--accent);transition:width var(--transition);
+}
+.navbar-nav-item.active:hover::after{width:65%}
+
+.navbar-nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.85}
+
+.navbar-actions{
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+  padding-left:14px;border-left:1px solid var(--border-light);
+}
+.navbar-sync{
+  display:flex;align-items:center;gap:5px;cursor:pointer;
+  font-size:.72rem;color:var(--text2);padding:5px 9px;
+  border-radius:var(--radius-sm);transition:all var(--transition);
+  border:none;background:none;font-family:var(--font-sans);
+}
+.navbar-sync:hover{background:var(--surface2);color:var(--text)}
+.navbar-sync:active{transform:scale(.95)}
+.navbar-sync-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:background var(--transition)}
+.navbar-sync-dot.idle{background:var(--text3)}
+.navbar-sync-dot.syncing{background:var(--warning);animation:pulse2 1.2s var(--ease) infinite}
+.navbar-sync-dot.synced{background:var(--success);box-shadow:0 0 6px var(--success)}
+.navbar-sync-dot.error{background:var(--error)}
+@keyframes pulse2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.8)}}
+
+/* 鈹€鈹€鈹€ Sidebar 鈹€鈹€鈹€ */
+.sidebar{
+  width:230px;min-width:230px;background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:var(--navbar-h);height:calc(100vh - var(--navbar-h));
+  z-index:100;transition:transform var(--transition),width var(--transition);
+}
+.sidebar-brand{
+  padding:22px 20px 18px;font-family:var(--font-serif);
+  font-size:1.18rem;font-weight:700;letter-spacing:.02em;
+  color:var(--text);user-select:none;
+}
+.sidebar-nav{flex:1;padding:0 10px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+
+.nav-section-label{
+  font-size:.66rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--text3);
+  padding:14px 10px 6px;user-select:none;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 13px;border-radius:var(--radius-sm);
+  cursor:pointer;font-size:clamp(0.82rem,0.9vw,0.88rem);
+  color:var(--text2);transition:all var(--transition);
+  border:none;background:none;width:100%;text-align:left;
+  font-family:var(--font-sans);position:relative;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text);padding-left:15px}
+.nav-item:active{transform:scale(.97)}
+.nav-item:focus-visible{
+  outline:2px solid var(--accent);outline-offset:-2px;
+  border-radius:var(--radius-sm);
+}
+.nav-item.active{
+  background:var(--accent-light);color:var(--accent);font-weight:600;
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);
+  width:3px;height:18px;border-radius:var(--radius-xs);
+  background:var(--accent);transition:height var(--transition);
+}
+.nav-item.active:hover::before{height:24px}
+.nav-item.locked{opacity:.35;cursor:not-allowed;pointer-events:none}
+
+.nav-icon{width:18px;height:18px;flex-shrink:0;opacity:.8}
+
+.sidebar-footer{
+  padding:12px 16px;border-top:1px solid var(--border-light);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.theme-btn{
+  width:34px;height:34px;border:none;background:none;cursor:pointer;
+  border-radius:var(--radius-full);display:flex;align-items:center;
+  justify-content:center;color:var(--text2);
+  transition:all var(--transition);position:relative;
+}
+.theme-btn::before{
+  content:'';position:absolute;inset:0;border-radius:var(--radius-full);
+  opacity:0;transition:opacity var(--transition);
+  background:var(--accent-light);
+}
+.theme-btn:hover{color:var(--accent);transform:rotate(15deg)}
+.theme-btn:hover::before{opacity:1}
+.theme-btn:active{transform:rotate(15deg) scale(.88)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.version-tag{font-size:.63rem;color:var(--text3);font-weight:500}
+
+/* 鈹€鈹€鈹€ App body 鈹€鈹€鈹€ */
+.app-body{display:flex;flex:1;margin-top:var(--navbar-h);height:calc(100vh - var(--navbar-h));overflow:hidden}
+
+/* 鈹€鈹€鈹€ Sync bar 鈹€鈹€鈹€ */
+.sync-bar{
+  display:flex;align-items:center;gap:7px;padding:8px 18px;
+  background:var(--surface2);border-bottom:1px solid var(--border-light);
+  font-size:.74rem;color:var(--text2);
+}
+.sync-status{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:all var(--transition)}
+.sync-status.idle{background:var(--text3)}
+.sync-status.syncing{background:var(--warning);animation:pulse 1s var(--ease) infinite;box-shadow:0 0 6px var(--warning)}
+.sync-status.synced{background:var(--success);box-shadow:0 0 6px var(--success)}
+.sync-status.error{background:var(--error);box-shadow:0 0 6px var(--error)}
+@keyframes pulse{0%,100%{opacity:1}35%{opacity:.35}}
+.sync-actions{margin-left:auto;display:flex;gap:5px}
+
+/* 鈹€鈹€鈹€ Main 鈹€鈹€鈹€ */
+.main{
+  flex:1;min-width:0;display:flex;flex-direction:column;
+  overflow-y:auto;height:100%;scroll-behavior:smooth;
+}
+.main::-webkit-scrollbar{width:5px}
+.main::-webkit-scrollbar-thumb{background:var(--text3);border-radius:var(--radius-full)}
+.main::-webkit-scrollbar-track{background:transparent}
+
+.page{display:none;flex:1;padding:clamp(20px,3vw,32px) clamp(16px,3vw,36px);max-width:980px;width:100%}
+.page.active{display:block;animation:pageIn 300ms var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.page-header{margin-bottom:28px}
+.page-title{
+  font-family:var(--font-serif);
+  font-size:clamp(1.4rem,2vw,2rem);font-weight:700;
+  margin-bottom:6px;letter-spacing:-.01em;
+  background:linear-gradient(135deg,var(--accent),var(--mod-cal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+[data-theme=dark] .page-title{
+  background:linear-gradient(135deg,var(--accent),oklch(0.7 0.12 290));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.page-subtitle{
+  font-size:clamp(.78rem,.85vw,.85rem);
+  color:var(--text2);font-weight:400;letter-spacing:.01em;
+}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   COMMON COMPONENTS
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+
+/* 鈹€鈹€鈹€ Card 鈹€鈹€鈹€ */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:clamp(16px,2.2vw,24px);
+  box-shadow:var(--shadow);margin-bottom:18px;
+  transition:box-shadow var(--transition-slow),border-color var(--transition-slow);
+}
+.card:hover{
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-light);
+}
+.card:focus-within{box-shadow:var(--shadow-md)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-weight:650;font-size:clamp(.9rem,.95vw,.97rem);letter-spacing:.01em}
+
+/* 鈹€鈹€鈹€ Buttons 鈹€鈹€鈹€ */
+.btn{
+  font-family:var(--font-sans);font-size:.835rem;font-weight:550;
+  padding:8px 18px;border:none;border-radius:var(--radius-sm);
+  cursor:pointer;transition:all var(--transition);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  box-shadow:var(--shadow-xs);letter-spacing:.01em;
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:oklch(1 0 0 / 0);transition:background var(--transition-fast);
+}
+.btn:hover::after{background:oklch(1 0 0 / 0.06)}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm);
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+.btn-primary{
+  background:var(--accent);color:#fff;font-weight:600;
+  box-shadow:0 1px 3px oklch(0.55 0.14 255 / 0.2);
+}
+.btn-primary:hover{
+  background:var(--accent-hover);
+  box-shadow:0 4px 14px oklch(0.52 0.15 250 / 0.3);
+  transform:translateY(-1px);
+}
+.btn-primary:active{transform:translateY(0) scale(.94);box-shadow:0 1px 3px var(--accent-glow)}
+.btn-primary::after{display:none}
+
+.btn-ghost{
+  background:transparent;color:var(--text2);
+  border:1.5px solid var(--border);
+  box-shadow:none;
+}
+.btn-ghost:hover{background:var(--surface2);color:var(--text);border-color:var(--text3)}
+.btn-ghost:active{background:var(--surface3)}
+
+.btn-sm{padding:4.5px 11px;font-size:.76rem;border-radius:var(--radius-xs)}
+.btn-xs{padding:3px 9px;font-size:.7rem;border-radius:4px}
+
+.btn-icon{
+  width:32px;height:32px;padding:0;border-radius:var(--radius-full);
+  border:none;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);transition:all var(--transition);
+}
+.btn-icon:hover{background:var(--surface2);color:var(--accent);transform:scale(1.06)}
+.btn-icon:active{transform:scale(.9)}
+.btn-icon:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* 鈹€鈹€鈹€ Input / Select / Textarea 鈹€鈹€鈹€ */
+.input,.select,.textarea{
+  font-family:var(--font-sans);font-size:.85rem;
+  padding:9px 13px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text);
+  transition:all var(--transition);width:100%;outline:none;
+}
+.input:hover,.select:hover,.textarea:hover{border-color:var(--text3)}
+.input:focus,.select:focus,.textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3.5px var(--accent-glow), 0 1px 4px oklch(0 0 0 / 0.04);
+}
+.input:focus::placeholder{opacity:.5}
+.input::placeholder,.textarea::placeholder{color:var(--text3);transition:opacity var(--transition)}
+
+.textarea{resize:vertical;min-height:70px;line-height:1.55}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   TODO MODULE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.todo-input-row{display:flex;gap:9px;margin-bottom:18px}
+.todo-input-row .input{flex:1}
+.todo-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.todo-item{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;
+  background:var(--surface2);border-radius:var(--radius-sm);
+  transition:all var(--transition);border:1.5px solid transparent;
+}
+.todo-item:hover{background:var(--surface3);border-color:var(--border-light)}
+
+.todo-check{
+  width:22px;height:22px;border:2px solid var(--text3);
+  border-radius:var(--radius-full);cursor:pointer;flex-shrink:0;
+  transition:all var(--transition);display:flex;
+  align-items:center;justify-content:center;background:none;padding:0;
+}
+.todo-check:hover{border-color:var(--success);transform:scale(1.1)}
+.todo-check:active{transform:scale(.9)}
+.todo-check:focus-visible{outline:2px solid var(--success);outline-offset:3px}
+.todo-check.done{background:var(--success);border-color:var(--success)}
+.todo-check.done::after{
+  content:'';width:6px;height:11px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;
+  transform:rotate(45deg) translate(-1px,-1px);
+}
+.todo-text{flex:1;font-size:.88rem;transition:color var(--transition)}
+.todo-text.done{text-decoration:line-through;color:var(--text3)}
+.todo-cat{
+  font-size:.66rem;font-weight:600;padding:3px 9px;
+  border-radius:var(--radius-full);
+  background:var(--accent-light);color:var(--accent);
+  white-space:nowrap;letter-spacing:.02em;
+}
+.todo-summary{
+  display:flex;gap:20px;font-size:.78rem;color:var(--text2);
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light);
+}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   ACCOUNTING MODULE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.acct-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.acct-stat{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px 14px;text-align:center;
+  transition:all var(--transition);
+}
+.acct-stat:hover{box-shadow:var(--shadow-sm);border-color:var(--border-light)}
+.acct-stat-value{
+  font-family:var(--font-serif);font-size:clamp(1.35rem,1.8vw,1.7rem);
+  font-weight:700;letter-spacing:-.01em;
+}
+.acct-stat-value.income{color:var(--mod-acct)}
+.acct-stat-value.expense{color:var(--mod-gallery)}
+.acct-stat-label{font-size:.72rem;color:var(--text2);margin-top:3px;font-weight:500}
+
+.acct-form{display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap}
+.acct-form .input{flex:1;min-width:100px}
+.acct-form .select{width:100px;flex-shrink:0}
+
+.acct-list{list-style:none;display:flex;flex-direction:column;gap:5px;max-height:360px;overflow-y:auto}
+.acct-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;background:var(--surface2);
+  border-radius:var(--radius-sm);font-size:.84rem;
+  border:1.5px solid transparent;transition:all var(--transition);
+}
+.acct-item:hover{background:var(--surface3);border-color:var(--border-light)}
+.acct-item-left{display:flex;align-items:center;gap:9px}
+.acct-cat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.acct-amount{font-weight:650;font-size:.87rem}
+.acct-amount.income{color:var(--mod-acct)}.acct-amount.expense{color:var(--mod-gallery)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   CALENDAR MODULE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.calendar-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.calendar-month{font-family:var(--font-serif);font-size:1.12rem;font-weight:650}
+
+.calendar-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+  text-align:center;margin-bottom:22px;
+}
+.calendar-day-header{font-size:.7rem;color:var(--text3);padding:7px 0;font-weight:550}
+.calendar-day{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-sm);font-size:.83rem;cursor:pointer;
+  transition:all var(--transition);position:relative;
+}
+.calendar-day:hover{background:var(--surface2);transform:scale(1.06)}
+.calendar-day:active{transform:scale(.94)}
+.calendar-day.today{
+  background:var(--accent);color:#fff;font-weight:650;
+  box-shadow:0 2px 8px var(--accent-glow);
+}
+.calendar-day.today:hover{transform:scale(1.04);box-shadow:0 4px 14px var(--accent-glow)}
+.calendar-day.other-month{color:var(--text3)}
+.calendar-day.has-event::after{
+  content:'';position:absolute;bottom:5px;width:5px;height:5px;
+  border-radius:50%;background:var(--mod-gallery);
+}
+.calendar-day.today.has-event::after{background:#fff}
+
+.event-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.event-item{
+  display:flex;align-items:center;gap:10px;padding:9px 13px;
+  background:var(--surface2);border-radius:var(--radius-sm);font-size:.84rem;
+  border:1.5px solid transparent;transition:all var(--transition);
+}
+.event-item:hover{background:var(--surface3);border-color:var(--border-light)}
+.event-date{font-size:.72rem;color:var(--text2);white-space:nowrap;min-width:62px;font-weight:500}
+.event-text{flex:1}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   SLEEP MODULE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.sleep-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.sleep-stat-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:22px;text-align:center;
+  transition:all var(--transition);
+}
+.sleep-stat-card:hover{box-shadow:var(--shadow-sm)}
+.sleep-stat-value{
+  font-family:var(--font-serif);font-size:clamp(1.8rem,2.5vw,2.2rem);
+  font-weight:700;color:var(--mod-cal);letter-spacing:-.01em;
+}
+.sleep-stat-label{font-size:.75rem;color:var(--text2);margin-top:5px;font-weight:500}
+
+.sleep-log{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.sleep-log .input{width:132px;flex-shrink:0}
+
+.sleep-history{list-style:none;display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto}
+.sleep-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;background:var(--surface2);
+  border-radius:var(--radius-sm);font-size:.82rem;
+  border:1.5px solid transparent;transition:all var(--transition);
+}
+.sleep-item:hover{background:var(--surface3)}
+.sleep-duration{font-weight:650;color:var(--mod-cal)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   AI CHAT MODULE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.chat-container{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:420px}
+.chat-messages{
+  flex:1;overflow-y:auto;padding:10px 4px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.chat-msg{
+  max-width:82%;padding:11px 16px;border-radius:var(--radius-lg);
+  font-size:.86rem;line-height:1.65;animation:msgIn 250ms var(--ease);
+  box-shadow:var(--shadow-xs);
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.chat-msg.user{
+  align-self:flex-end;background:var(--accent);color:#fff;
+  border-bottom-right-radius:var(--radius-xs);
+}
+.chat-msg.ai{
+  align-self:flex-start;background:var(--surface2);
+  border-bottom-left-radius:var(--radius-xs);
+}
+.chat-input-row{display:flex;gap:9px;padding-top:14px;border-top:1px solid var(--border-light)}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chat-chip{
+  padding:6px 13px;border:1.5px solid var(--border);
+  border-radius:var(--radius-full);font-size:.76rem;cursor:pointer;
+  background:var(--surface);color:var(--text2);
+  transition:all var(--transition);font-weight:500;
+}
+.chat-chip:hover{
+  border-color:var(--accent);color:var(--accent);
+  background:var(--accent-light);transform:translateY(-1px);
+}
+.chat-chip:active{transform:translateY(0) scale(.95)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   RELAX 路 Mood
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.mood-btn{
+  font-size:1.5rem;padding:4px;border:none;background:none;cursor:pointer;
+  border-radius:var(--radius-xs);transition:all var(--transition);
+}
+.mood-btn:hover{transform:scale(1.2)}
+.mood-btn:active{transform:scale(.9)}
+.mood-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   MODAL
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:oklch(0 0 0 / 0.4);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;animation:fadeIn 180ms var(--ease);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+@keyframes fadeIn{from{opacity:0}}
+.modal{
+  background:var(--surface);border-radius:var(--radius-lg);
+  width:100%;max-width:460px;
+  box-shadow:var(--shadow-xl);
+  animation:slideUp 250ms var(--ease);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-bottom:1px solid var(--border-light);
+}
+.modal-title{font-weight:650;font-size:.97rem;letter-spacing:.01em}
+.modal-body{padding:22px;display:flex;flex-direction:column;gap:14px}
+.modal-footer{
+  display:flex;justify-content:flex-end;gap:9px;
+  padding:14px 22px;border-top:1px solid var(--border-light);
+}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   TOAST
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:var(--text);color:var(--bg);
+  padding:10px 22px;border-radius:var(--radius-full);
+  font-size:.82rem;font-weight:500;
+  z-index:500;pointer-events:none;
+  box-shadow:var(--shadow-lg);
+  animation:toastIn 350ms var(--ease),toastOut 300ms 1.8s var(--ease) forwards;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}}
+@keyframes toastOut{from{opacity:1}to{opacity:0}}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   HOME PAGE - DASHBOARD
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:18px;margin-bottom:24px}
+.dashboard-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);transition:all var(--transition);
+}
+.dashboard-card:hover{box-shadow:var(--shadow-md);border-color:var(--border-light)}
+.dashboard-card-title{
+  font-size:.84rem;font-weight:600;color:var(--text2);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.dashboard-card-value{
+  font-family:var(--font-serif);font-size:clamp(1.5rem, 2vw, 1.8rem);
+  font-weight:700;letter-spacing:-.01em;margin-bottom:8px;
+}
+.dashboard-progress{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:10px}
+.dashboard-progress-fill{height:100%;border-radius:4px;transition:width 500ms var(--ease)}
+.dashboard-bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:8px}
+.dashboard-bar{flex:1;border-radius:4px 4px 0 0;transition:height 400ms var(--ease);min-width:20px;position:relative}
+.dashboard-bar-label{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--text3);white-space:nowrap}
+.dashboard-bar-value{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:600;color:var(--text2)}
+.dashboard-schedule-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.dashboard-schedule-item{display:flex;align-items:center;gap:8px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--border-light)}
+.dashboard-schedule-item:last-child{border-bottom:none}
+.dashboard-schedule-time{font-size:.7rem;color:var(--accent);font-weight:600;min-width:48px}
+.dashboard-schedule-text{flex:1;color:var(--text)}
+.dashboard-empty{text-align:center;padding:24px;color:var(--text3);font-size:.8rem}
+
+/* Quick-actions row on home page */
+.quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.quick-action{
+  display:flex;align-items:center;gap:7px;padding:10px 16px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;font-size:.82rem;
+  color:var(--text2);transition:all var(--transition);
+  font-family:var(--font-sans);font-weight:500;
+}
+.quick-action:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.quick-action:active{transform:translateY(0) scale(.96)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   TODO ENHANCEMENTS - PRIORITY / SUBTASKS
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.priority-tag{
+  font-size:.64rem;font-weight:700;padding:2px 8px;
+  border-radius:var(--radius-full);white-space:nowrap;letter-spacing:.02em;
+}
+.priority-urgent{background:oklch(0.52 0.16 25 / 0.12);color:oklch(0.52 0.16 25)}
+.priority-important{background:oklch(0.62 0.13 55 / 0.15);color:oklch(0.55 0.12 50)}
+.priority-normal{background:oklch(0.52 0.04 250 / 0.1);color:oklch(0.42 0.04 250)}
+.deadline-tag{font-size:.64rem;color:var(--warning);font-weight:600}
+.deadline-overdue{color:var(--error)}
+.subtask-list{margin:4px 0 0 24px;list-style:none;display:flex;flex-direction:column;gap:2px;width:100%}
+.subtask-item{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--text2)}
+.subtask-check{width:14px;height:14px;border:1.5px solid var(--text3);border-radius:3px;cursor:pointer;flex-shrink:0;background:none;padding:0;transition:all var(--transition-fast)}
+.subtask-check:hover{border-color:var(--success)}
+.subtask-check.done{background:var(--success);border-color:var(--success)}
+.subtask-check.done::after{content:'';display:block;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 auto}
+.subtask-text.done{text-decoration:line-through;color:var(--text3)}
+.subtask-add-row{display:flex;gap:4px;margin-top:4px}
+.subtask-add-row .input{font-size:.74rem;padding:3px 8px}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   ACCOUNTING ENHANCEMENTS
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.custom-cat-input-row{display:flex;gap:6px;align-items:center}
+.custom-cat-tag{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-full);font-size:.72rem;cursor:pointer;
+  transition:all var(--transition-fast);
+}
+.custom-cat-tag:hover{background:var(--accent-light);border-color:var(--accent)}
+.custom-cat-tag .remove-cat{font-size:.65rem;opacity:.5;cursor:pointer}
+.custom-cat-tag .remove-cat:hover{opacity:1;color:var(--error)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   ADDRESS BOOK
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.address-card{
+  background:var(--surface2);border:1.5px solid transparent;
+  border-radius:var(--radius-sm);padding:14px 16px;
+  transition:all var(--transition);
+}
+.address-card:hover{background:var(--surface3);border-color:var(--border-light)}
+.address-name{font-weight:600;font-size:.88rem;margin-bottom:4px}
+.address-detail{font-size:.78rem;color:var(--text2);display:flex;flex-wrap:wrap;gap:8px}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   MARKDOWN NOTES
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.md-note-item{
+  cursor:pointer;transition:all var(--transition);padding:12px 14px;
+  background:var(--surface2);border-radius:var(--radius-sm);
+  border:1.5px solid transparent;margin-bottom:6px;
+}
+.md-note-item:hover{background:var(--surface3);border-color:var(--border-light)}
+.md-note-preview{font-size:.78rem;color:var(--text2);line-height:1.5;margin-top:6px;max-height:56px;overflow:hidden}
+.md-toolbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.md-toolbar button{
+  padding:4px 8px;font-size:.74rem;border:1.5px solid var(--border);
+  background:var(--surface);border-radius:4px;cursor:pointer;
+  font-family:var(--font-sans);color:var(--text2);transition:all var(--transition-fast);
+}
+.md-toolbar button:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.md-editor{min-height:200px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.84rem;line-height:1.7}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   MEDIA COLLECTION
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.media-card{
+  display:flex;gap:12px;align-items:center;padding:12px 14px;
+  background:var(--surface2);border-radius:var(--radius-sm);
+  border:1.5px solid transparent;transition:all var(--transition);
+}
+.media-card:hover{background:var(--surface3);border-color:var(--border-light)}
+.media-type-icon{width:36px;height:36px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.media-type-movie{background:oklch(0.55 0.14 350 / 0.12)}.media-type-music{background:oklch(0.55 0.14 155 / 0.12)}.media-type-book{background:oklch(0.55 0.14 250 / 0.12)}
+.media-info{flex:1;min-width:0}
+.media-title{font-weight:600;font-size:.85rem}
+.media-meta{font-size:.72rem;color:var(--text2);margin-top:2px}
+.media-rating{font-size:.8rem;color:var(--warning)}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   HEALING QUOTES
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.healing-quote{
+  text-align:center;padding:24px 16px;font-family:var(--font-serif);
+}
+.healing-quote-text{font-size:1.05rem;line-height:1.7;color:var(--text);margin-bottom:8px;font-style:italic}
+.healing-quote-author{font-size:.78rem;color:var(--text2)}
+.healing-quote-refresh{display:flex;justify-content:center;margin-top:12px}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   MATERIAL LIBRARY
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+.material-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:12px}
+.material-card{
+  position:relative;border-radius:var(--radius-sm);overflow:hidden;
+  aspect-ratio:1;background:var(--surface2);cursor:pointer;
+  border:1.5px solid var(--border);transition:all var(--transition);
+}
+.material-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.material-card img{width:100%;height:100%;object-fit:cover}
+.material-card-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent, oklch(0 0 0 / 0.7));
+  padding:10px;display:flex;justify-content:space-between;align-items:flex-end;
+}
+.material-card-label{color:#fff;font-size:.76rem;font-weight:500}
+.material-card-tag{color:oklch(1 1 0 / 0.7);font-size:.65rem}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   RESPONSIVE
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+@media(max-width:700px){
+  .top-navbar{padding:0 6px}
+  .navbar-nav{gap:0;padding:0 2px}
+  .navbar-nav-item{padding:7px 8px;font-size:.72rem}
+  .navbar-nav-item span{display:none}
+  .navbar-nav-icon{width:20px;height:20px}
+  .navbar-logo{padding-right:4px;font-size:.85rem}
+  .navbar-logo-dot{width:9px;height:9px}
+  .navbar-actions{padding-left:4px;gap:3px}
+  .version-tag{display:none}
+
+  .sidebar{width:56px;min-width:56px;top:var(--navbar-h);height:calc(100vh - var(--navbar-h))}
+  .sidebar-brand{font-size:0;padding:14px 6px}
+  .sidebar-brand::after{content:'DH';font-size:.85rem;font-weight:700;color:var(--accent)}
+  .nav-item{justify-content:center;padding:11px 4px;min-height:44px}
+  .nav-item span:not(.nav-icon){display:none}
+  .nav-item:hover{padding-left:6px}
+  .nav-section-label{display:none}
+  .sidebar-footer{padding:10px 6px;flex-direction:column;gap:6px}
+
+  .page{padding:18px 12px}
+  .page-title{font-size:1.3rem}
+  .acct-summary{grid-template-columns:1fr}
+  .sleep-grid{grid-template-columns:1fr}
+  .app-body{margin-top:var(--navbar-h);height:calc(100vh - var(--navbar-h))}
+
+  .card{padding:14px;border-radius:var(--radius-sm)}
+  .btn{min-height:44px;padding:9px 16px}
+  .btn-sm{min-height:unset;padding:5px 11px}
+  .btn-xs{min-height:unset;padding:3px 8px}
+  .todo-input-row{flex-wrap:wrap}
+
+  .modal{max-width:95vw;margin:0 6px}
+}
+
+/* 鈹€鈹€鈹€ ultra-small 鈹€鈹€鈹€ */
+@media(max-width:400px){
+  .navbar-logo{display:none}
+  .acct-summary{grid-template-columns:1fr}
+  .sleep-grid{grid-template-columns:1fr}
+}
+
+/* 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?   REDUCED MOTION
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?*/
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top-navbar">
+  <div class="navbar-logo">
+    <span class="navbar-logo-dot"></span>
+    Daily Hub
+  </div>
+  <nav class="navbar-nav" id="navbarNav">
+    <button class="navbar-nav-item active" data-page="home"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>棣栭〉</span></button>
+    <button class="navbar-nav-item" data-page="todo"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>寰呭姙澶囧繕</span></button>
+    <button class="navbar-nav-item" data-page="accounting"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>鏋佺畝璁拌处</span></button>
+    <button class="navbar-nav-item" data-page="calendar"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>鏃ョ▼鏃ュ巻</span></button>
+    <button class="navbar-nav-item" data-page="sleep"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>浣滄伅鎵撳崱</span></button>
+    <button class="navbar-nav-item" data-page="ai"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>AI鍔╂墜</span></button>
+    <button class="navbar-nav-item" data-page="home-life"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9"/><path d="M9 22V12h6v10"/><path d="m2 10 10-8 10 8"/></svg><span>鐢熸椿灞呭</span></button>
+    <button class="navbar-nav-item" data-page="study"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>瀛︿範鏁堢巼</span></button>
+    <button class="navbar-nav-item" data-page="relax"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>浼戦棽娌绘剤</span></button>
+    <button class="navbar-nav-item" data-page="gallery"><svg class="navbar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>鍥剧墖鐩稿唽</span></button>
+  </nav>
+  <div class="navbar-actions">
+    <button class="navbar-sync" id="navbarSyncBtn" title="鍚屾鐘舵€?>
+      <span class="navbar-sync-dot idle" id="navbarSyncDot"></span>
+      <span id="navbarSyncLabel">绂荤嚎</span>
+    </button>
+    <button class="theme-btn" id="navbarThemeToggle" title="鍒囨崲涓婚">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+    </button>
+    <span class="version-tag">v2.0</span>
+  </div>
+</header>
+
+<div class="app-body">
+
+<aside class="sidebar">
+  <div class="sidebar-brand">Daily Hub</div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">棣栭〉</div>
+    <button class="nav-item active" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>棣栭〉鐪嬫澘</span></button>
+    <div class="nav-section-label">鏍稿績宸ュ叿</div>
+    <button class="nav-item" data-page="todo"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>寰呭姙澶囧繕</span></button>
+    <button class="nav-item" data-page="accounting"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>鏋佺畝璁拌处</span></button>
+    <button class="nav-item" data-page="calendar"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>鏃ョ▼鏃ュ巻</span></button>
+    <button class="nav-item" data-page="sleep"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>浣滄伅鎵撳崱</span></button>
+    <button class="nav-item" data-page="ai"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>AI 鍔╂墜</span></button>
+    <div class="nav-section-label">鐢熸椿灞呭</div>
+    <button class="nav-item" data-page="home-life"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9"/><path d="M9 22V12h6v10"/><path d="m2 10 10-8 10 8"/></svg><span>鐢熸椿灞呭</span></button>
+    <div class="nav-section-label">瀛︿範鏁堢巼</div>
+    <button class="nav-item" data-page="study"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>瀛︿範鏁堢巼</span></button>
+    <div class="nav-section-label">浼戦棽娌绘剤</div>
+    <button class="nav-item" data-page="relax"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>浼戦棽娌绘剤</span></button>
+    <div class="nav-section-label">涓汉绌洪棿</div>
+    <button class="nav-item" data-page="gallery"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>鍥剧墖鐩稿唽</span></button>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="theme-btn" id="themeToggle" title="鍒囨崲涓婚"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg></button>
+    <span class="version-tag">v1.1</span>
+  </div>
+</aside>
+
+<main class="main">
+  <!-- Sync Bar -->
+  <div class="sync-bar">
+    <span class="sync-status idle" id="syncDot"></span>
+    <span id="syncLabel">绂荤嚎</span>
+    <span class="sync-actions">
+      <button class="btn btn-xs btn-ghost" id="syncPullBtn" title="浠庝簯绔媺鍙?>鈫?鎷夊彇</button>
+      <button class="btn btn-xs btn-ghost" id="syncPushBtn" title="鎺ㄩ€佸埌浜戠">鈫?鎺ㄩ€?/button>
+    </span>
+  </div>
+
+  <!-- ====== HOME PAGE (Dashboard) ====== -->
+  <section class="page active" id="page-home">
+    <div class="page-header"><h1 class="page-title">姣忔棩鐪嬫澘</h1><p class="page-subtitle" id="homeDate"></p></div>
+    <div class="quick-actions" id="quickActions"></div>
+    <div class="dashboard-grid">
+      <!-- 寰呭姙瀹屾垚鐜?-->
+      <div class="dashboard-card" id="dashTodo">
+        <div class="dashboard-card-title">馃搵 寰呭姙瀹屾垚鐜?/div>
+        <div class="dashboard-card-value" id="dashTodoValue">0%</div>
+        <div class="dashboard-progress"><div class="dashboard-progress-fill" id="dashTodoBar" style="width:0%;background:var(--mod-todo)"></div></div>
+        <div style="font-size:.72rem;color:var(--text2);margin-top:8px" id="dashTodoDetail"></div>
+      </div>
+      <!-- 鏈湀鏀舵敮鏌辩姸鍥?-->
+      <div class="dashboard-card" id="dashAcct">
+        <div class="dashboard-card-title">馃挵 鏈湀鏀舵敮</div>
+        <div class="dashboard-card-value" id="dashAcctValue">楼0</div>
+        <div class="dashboard-bar-chart" id="dashAcctChart"></div>
+      </div>
+      <!-- 浠婃棩鏃ョ▼ -->
+      <div class="dashboard-card" id="dashSchedule">
+        <div class="dashboard-card-title">馃搮 浠婃棩鏃ョ▼</div>
+        <ul class="dashboard-schedule-list" id="dashScheduleList"></ul>
+      </div>
+      <!-- 浣滄伅鎵撳崱杩涘害 -->
+      <div class="dashboard-card" id="dashSleep">
+        <div class="dashboard-card-title">馃寵 浣滄伅鎵撳崱</div>
+        <div class="dashboard-card-value" id="dashSleepValue">--</div>
+        <div class="dashboard-progress"><div class="dashboard-progress-fill" id="dashSleepBar" style="width:0%;background:var(--mod-sleep)"></div></div>
+        <div style="font-size:.72rem;color:var(--text2);margin-top:8px" id="dashSleepDetail"></div>
+      </div>
+    </div>
+    <!-- 姣忔棩娌绘剤鐭彞 -->
+    <div class="card" id="dashQuote">
+      <div class="healing-quote">
+        <div class="healing-quote-text" id="dashQuoteText"></div>
+        <div class="healing-quote-author" id="dashQuoteAuthor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TODO PAGE ====== -->
+  <section class="page" id="page-todo">
+    <div class="page-header"><h1 class="page-title">寰呭姙 & 澶囧繕</h1><p class="page-subtitle">浼樺厛绾ф爣绛俱€佸瓙浠诲姟鎷嗗垎銆佹埅姝㈡彁閱掞紝璁╂瘡涓€澶╀簳浜曟湁鏉?/p></div>
+    <div class="card">
+      <div class="todo-input-row">
+        <input type="text" class="input" id="todoInput" placeholder="娣诲姞寰呭姙浜嬮」鈥? maxlength="200" style="flex:2">
+        <select class="select" id="todoPriority" style="width:90px"><option value="normal">鏅€?/option><option value="important">閲嶈</option><option value="urgent">绱ф€?/option></select>
+        <select class="select" id="todoCat" style="width:110px"><option value="鐢靛晢">鐢靛晢</option><option value="鐢熸椿">鐢熸椿</option><option value="瀛︿範">瀛︿範</option><option value="宸ヤ綔">宸ヤ綔</option><option value="鍋ュ悍">鍋ュ悍</option><option value="鍏朵粬">鍏朵粬</option></select>
+        <input type="date" class="input" id="todoDeadline" style="width:135px;font-size:.8rem" title="鎴鏃ユ湡">
+        <button class="btn btn-primary" id="todoAddBtn">娣诲姞</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="todo-summary" id="todoSummary"></div>
+    </div>
+  </section>
+
+  <!-- ====== ACCOUNTING PAGE ====== -->
+  <section class="page" id="page-accounting">
+    <div class="page-header"><h1 class="page-title">鏋佺畝璁拌处</h1><p class="page-subtitle">涓夌璁拌处锛岃嚜鍔ㄥ綊绫伙紝娑堣垂涓€鐩簡鐒?/p></div>
+    <div class="acct-summary" id="acctSummary"></div>
+    <div class="card">
+      <div class="acct-form">
+        <select class="select" id="acctType" style="width:80px"><option value="expense">鏀嚭</option><option value="income">鏀跺叆</option></select>
+        <input type="number" class="input" id="acctAmount" placeholder="閲戦" min="0.01" step="0.01" style="width:120px">
+        <select class="select" id="acctCat" style="width:110px"><option value="椁愰ギ">椁愰ギ</option><option value="浜ら€?>浜ら€?/option><option value="璐墿">璐墿</option><option value="鎴跨">鎴跨</option><option value="濞变箰">濞变箰</option><option value="鍖荤枟">鍖荤枟</option><option value="鏁欒偛">鏁欒偛</option><option value="鍏朵粬">鍏朵粬</option></select>
+        <input type="text" class="input" id="acctNote" placeholder="澶囨敞锛堝彲閫夛級" maxlength="50" style="width:140px">
+        <button class="btn btn-primary" id="acctAddBtn">璁颁竴绗?/button>
+      </div>
+      <div class="custom-cat-input-row" style="margin-bottom:14px;gap:8px;display:flex;align-items:center;flex-wrap:wrap">
+        <input type="text" class="input" id="customCatInput" placeholder="鑷畾涔夊垎绫诲悕绉? maxlength="20" style="width:140px;font-size:.78rem;padding:5px 9px">
+        <select class="select" id="customCatType" style="width:80px;font-size:.78rem;padding:5px 9px"><option value="expense">鏀嚭</option><option value="income">鏀跺叆</option></select>
+        <button class="btn btn-ghost btn-xs" id="customCatAddBtn">+ 娣诲姞鍒嗙被</button>
+        <div id="customCatTags" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px"></div>
+      </div>
+      <ul class="acct-list" id="acctList"></ul>
+    </div>
+  </section>
+
+  <!-- ====== CALENDAR PAGE ====== -->
+  <section class="page" id="page-calendar">
+    <div class="page-header"><h1 class="page-title">鏃ョ▼鏃ュ巻</h1><p class="page-subtitle">閲嶈鏃ュ瓙涓嶉仐婕忥紝鐢熸棩銆佺邯蹇垫棩銆佺即璐规彁閱?/p></div>
+    <div class="card">
+      <div class="calendar-nav"><button class="btn btn-ghost btn-sm" id="calPrev">鈼€ 涓婃湀</button><span class="calendar-month" id="calMonth"></span><button class="btn btn-ghost btn-sm" id="calNext">涓嬫湀 鈻?/button></div>
+      <div class="calendar-grid" id="calGrid"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="font-weight:600;font-size:.9rem">杩戞湡鏃ョ▼</span><button class="btn btn-primary btn-sm" id="eventAddBtn">+ 娣诲姞鏃ョ▼</button></div>
+      <ul class="event-list" id="eventList"></ul>
+    </div>
+  </section>
+
+  <!-- ====== SLEEP PAGE ====== -->
+  <section class="page" id="page-sleep">
+    <div class="page-header"><h1 class="page-title">浣滄伅鎵撳崱</h1><p class="page-subtitle">璁板綍鐫＄湢锛屽垎鏋愯寰嬶紝鍏绘垚濂戒範鎯?/p></div>
+    <div class="sleep-grid" id="sleepStats"></div>
+    <div class="card">
+      <div class="sleep-log">
+        <input type="time" class="input" id="sleepStart" value="23:00"><span style="align-self:center;color:var(--text2)">鈫?/span><input type="time" class="input" id="sleepEnd" value="07:00">
+        <input type="date" class="input" id="sleepDate" style="width:140px"><button class="btn btn-primary" id="sleepAddBtn">鎵撳崱</button>
+      </div>
+      <ul class="sleep-history" id="sleepHistory"></ul>
+    </div>
+  </section>
+
+  <!-- ====== AI PAGE ====== -->
+  <section class="page" id="page-ai">
+    <div class="page-header"><h1 class="page-title">AI 绉佷汉鍔╂墜</h1><p class="page-subtitle">浣犵殑涓撳睘鍔╃悊锛屾⒊鐞嗘€濊矾銆佸埗瀹氳鍒掋€佽В绛旈棶棰?/p></div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <div class="chat-container">
+        <div class="chat-suggestions" id="chatSuggestions"><button class="chat-chip">甯垜姊崇悊浠婂ぉ鐨勫緟鍔?/button><button class="chat-chip">鍒嗘瀽鏈懆娑堣垂鎯呭喌</button><button class="chat-chip">鍒跺畾涓€涓棭鐫¤鍒?/button><button class="chat-chip">鎺ㄨ崘鍛ㄦ湯娲诲姩</button></div>
+        <div class="chat-messages" id="chatMessages"><div class="chat-msg ai">浣犲ソ锛屾垜鏄綘鐨勭浜?AI 鍔╂墜銆傛垜鍙互甯綘姊崇悊寰呭姙銆佸垎鏋愯璐︽暟鎹€佸埗瀹氳鍒掞紝鎴栬€呰В绛旀棩甯搁棶棰樸€傝瘯璇曢棶鎴戠偣浠€涔堝惂銆?/div></div>
+        <div class="chat-input-row"><input type="text" class="input" id="chatInput" placeholder="杈撳叆浣犵殑闂鈥? maxlength="500"><button class="btn btn-primary" id="chatSendBtn">鍙戦€?/button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOME-LIFE PAGE ====== -->
+  <section class="page" id="page-home-life">
+    <div class="page-header"><h1 class="page-title">鐢熸椿灞呭</h1><p class="page-subtitle">璐墿娓呭崟銆佸鍔℃彁閱掋€佺即璐圭鐞嗭紝璁╃敓娲讳簳浜曟湁鏉?/p></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">璐墿娓呭崟</span><button class="btn btn-primary btn-sm" id="shoppingAddBtn">+ 娣诲姞</button></div>
+      <div class="shopping-input-row" style="display:flex;gap:8px;margin-bottom:16px">
+        <input type="text" class="input" id="shoppingItem" placeholder="鐗╁搧鍚嶇О" maxlength="100">
+        <input type="number" class="input" id="shoppingQty" placeholder="鏁伴噺" min="1" style="width:80px">
+        <select class="select" id="shoppingCat" style="width:100px"><option value="椋熷搧">椋熷搧</option><option value="鏃ョ敤鍝?>鏃ョ敤鍝?/option><option value="瀹跺眳">瀹跺眳</option><option value="鍏朵粬">鍏朵粬</option></select>
+      </div>
+      <ul class="todo-list" id="shoppingList"></ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">瀹跺姟鎻愰啋</span><button class="btn btn-primary btn-sm" id="choreAddBtn">+ 娣诲姞</button></div>
+      <div class="chore-input-row" style="display:flex;gap:8px;margin-bottom:16px">
+        <input type="text" class="input" id="choreTask" placeholder="瀹跺姟鍐呭" maxlength="100">
+        <select class="select" id="choreFreq" style="width:120px"><option value="daily">姣忓ぉ</option><option value="weekly">姣忓懆</option><option value="biweekly">姣忎袱鍛?/option><option value="monthly">姣忔湀</option></select>
+        <input type="date" class="input" id="choreNext" style="width:140px">
+      </div>
+      <ul class="todo-list" id="choreList"></ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">缂磋垂鎻愰啋</span><button class="btn btn-primary btn-sm" id="billAddBtn">+ 娣诲姞</button></div>
+      <div class="bill-input-row" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <input type="text" class="input" id="billName" placeholder="璐圭敤鍚嶇О" maxlength="50" style="min-width:120px">
+        <input type="number" class="input" id="billAmount" placeholder="閲戦" min="0.01" step="0.01" style="width:100px">
+        <input type="date" class="input" id="billDue" style="width:140px">
+        <select class="select" id="billType" style="width:100px"><option value="姘寸數">姘寸數</option><option value="鐕冩皵">鐕冩皵</option><option value="鐗╀笟">鐗╀笟</option><option value="缃戠粶">缃戠粶</option><option value="鍏朵粬">鍏朵粬</option></select>
+      </div>
+      <ul class="todo-list" id="billList"></ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">鍦板潃绨?/span><button class="btn btn-primary btn-sm" id="addressAddBtn">+ 娣诲姞</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <input type="text" class="input" id="addressName" placeholder="濮撳悕" maxlength="50" style="min-width:120px">
+        <input type="tel" class="input" id="addressPhone" placeholder="鐢佃瘽" maxlength="20" style="width:140px">
+        <input type="text" class="input" id="addressAddr" placeholder="鍦板潃" maxlength="200" style="flex:1;min-width:200px">
+        <select class="select" id="addressType" style="width:100px"><option value="浜插弸">浜插弸</option><option value="鍚屼簨">鍚屼簨</option><option value="鏈嶅姟">鏈嶅姟</option><option value="鍏朵粬">鍏朵粬</option></select>
+      </div>
+      <ul class="todo-list" id="addressList"></ul>
+    </div>
+  </section>
+
+  <!-- ====== STUDY PAGE ====== -->
+  <section class="page" id="page-study">
+    <div class="page-header"><h1 class="page-title">瀛︿範鏁堢巼</h1><p class="page-subtitle">瀛︿範璁℃椂銆佺瑪璁扮鐞嗐€佺洰鏍囪拷韪紝鎻愬崌瀛︿範鏁堟灉</p></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">瀛︿範璁℃椂鍣?/span><span id="timerDisplay" style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--accent)">25:00</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;justify-content:center">
+        <button class="btn btn-primary" id="timerStartBtn">寮€濮?/button>
+        <button class="btn btn-ghost" id="timerPauseBtn">鏆傚仠</button>
+        <button class="btn btn-ghost" id="timerResetBtn">閲嶇疆</button>
+        <select class="select" id="timerDuration" style="width:100px"><option value="25">25鍒嗛挓</option><option value="45">45鍒嗛挓</option><option value="60">60鍒嗛挓</option></select>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:12px;font-size:.78rem;color:var(--text2)">
+        <span>浠婃棩涓撴敞: <strong id="todayFocus">0</strong>鍒嗛挓</span>
+        <span>鏈懆涓撴敞: <strong id="weekFocus">0</strong>鍒嗛挓</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">瀛︿範绗旇</span><button class="btn btn-primary btn-sm" id="noteAddBtn">+ 鏂板缓</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <input type="text" class="input" id="noteTitle" placeholder="绗旇鏍囬" maxlength="100">
+        <select class="select" id="noteSubject" style="width:120px"><option value="鏁板">鏁板</option><option value="鑻辫">鑻辫</option><option value="缂栫▼">缂栫▼</option><option value="璁捐">璁捐</option><option value="鍏朵粬">鍏朵粬</option></select>
+      </div>
+      <textarea class="textarea" id="noteContent" placeholder="璁板綍瀛︿範绗旇鈥? rows="6"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn btn-ghost" id="noteClearBtn">娓呯┖</button>
+        <button class="btn btn-primary" id="noteSaveBtn">淇濆瓨</button>
+      </div>
+      <ul class="todo-list" id="noteList" style="margin-top:20px"></ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">瀛︿範鐩爣</span><button class="btn btn-primary btn-sm" id="goalAddBtn">+ 娣诲姞</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <input type="text" class="input" id="goalText" placeholder="鐩爣鎻忚堪" maxlength="200" style="flex:1;min-width:200px">
+        <input type="date" class="input" id="goalDeadline" style="width:140px">
+        <select class="select" id="goalPriority" style="width:100px"><option value="楂?>楂?/option><option value="涓?>涓?/option><option value="浣?>浣?/option></select>
+      </div>
+      <ul class="todo-list" id="goalList"></ul>
+    </div>
+  </section>
+
+  <!-- ====== RELAX PAGE ====== -->
+  <section class="page" id="page-relax">
+    <div class="page-header"><h1 class="page-title">浼戦棽娌绘剤</h1><p class="page-subtitle">蹇冩儏璁板綍銆佹斁鏉鹃煶涔愩€佸皬娓告垙锛岀粰鑷繁鍏呭厖鐢?/p></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">蹇冩儏鏃ヨ</span><button class="btn btn-primary btn-sm" id="moodAddBtn">+ 璁板綍</button></div>
+      <div style="display:flex;gap:12px;margin-bottom:16px;align-items:center">
+        <span style="font-size:.85rem;color:var(--text2)">浠婂ぉ蹇冩儏:</span>
+        <div style="display:flex;gap:4px">
+          <button class="mood-btn" data-mood="1">馃槩</button><button class="mood-btn" data-mood="2">馃様</button>
+          <button class="mood-btn" data-mood="3">馃槓</button><button class="mood-btn" data-mood="4">馃檪</button>
+          <button class="mood-btn" data-mood="5">馃槉</button>
+        </div>
+        <input type="date" class="input" id="moodDate" style="width:140px;margin-left:auto">
+      </div>
+      <textarea class="textarea" id="moodNote" placeholder="璁板綍浠婂ぉ鐨勫績鎯呭拰鎯虫硶鈥? rows="4"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn btn-ghost" id="moodClearBtn">娓呯┖</button>
+        <button class="btn btn-primary" id="moodSaveBtn">淇濆瓨</button>
+      </div>
+      <div id="moodChart" style="margin-top:20px;height:120px;display:flex;align-items:flex-end;gap:4px;justify-content:center"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">鏀炬澗闊充箰</span><button class="btn btn-primary btn-sm" id="musicToggleBtn">鈻?鎾斁</button></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="musicTitle" style="font-size:.9rem;color:var(--text)">鑷劧鐧藉櫔闊?/span>
+          <span id="musicTime" style="font-size:.75rem;color:var(--text2);margin-left:auto">0:00 / 5:00</span>
+        </div>
+        <div style="height:4px;background:var(--surface2);border-radius:2px;overflow:hidden">
+          <div id="musicProgress" style="width:0%;height:100%;background:var(--accent);transition:width 1s linear"></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <button class="btn btn-ghost btn-sm" id="musicPrevBtn">鈴?/button>
+          <button class="btn btn-ghost btn-sm" id="musicNextBtn">鈴?/button>
+          <select class="select" id="musicSelect" style="width:140px"><option value="nature">鑷劧鐧藉櫔闊?/option><option value="rain">闆ㄥ０</option><option value="piano">閽㈢惔鏇?/option><option value="ocean">娴锋氮</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">鏀炬澗灏忔父鎴?/span><button class="btn btn-primary btn-sm" id="gameStartBtn">寮€濮嬫父鎴?/button></div>
+      <div id="gameContainer" style="text-align:center;padding:20px">
+        <div id="gameCanvas" style="width:100%;height:200px;background:var(--surface2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <span style="color:var(--text3)">鐐瑰嚮寮€濮嬫父鎴?/span>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;font-size:.85rem;color:var(--text2)">
+          <span>鍒嗘暟: <strong id="gameScore">0</strong></span>
+          <span>鏃堕棿: <strong id="gameTime">60</strong>绉?/span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GALLERY PAGE ====== -->
+  <section class="page" id="page-gallery">
+    <div class="page-header"><h1 class="page-title">鍥剧墖鐩稿唽</h1><p class="page-subtitle">涓婁紶銆佹祻瑙堛€佸垎绫讳綘鐨勫浘鐗囷紝鎵撻€犱釜浜鸿瑙夌┖闂?/p></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">涓婁紶鍥剧墖</span></div>
+      <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;cursor:pointer;transition:all var(--transition)" id="uploadArea">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" style="margin-bottom:12px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div style="font-size:.9rem;color:var(--text2);margin-bottom:4px">鐐瑰嚮鎴栨嫋鏀句笂浼犲浘鐗?/div>
+        <div style="font-size:.75rem;color:var(--text3)">鏀寔 JPG銆丳NG銆丟IF锛屽崟寮犳渶澶?5MB</div>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <input type="text" class="input" id="imageTitle" placeholder="鍥剧墖鏍囬锛堝彲閫夛級" maxlength="100" style="flex:1;min-width:200px">
+        <select class="select" id="imageCategory" style="width:140px"><option value="鐢熸椿">鐢熸椿</option><option value="鏃呰">鏃呰</option><option value="缇庨">缇庨</option><option value="宸ヤ綔">宸ヤ綔</option><option value="涓汉绱犳潗">涓汉绱犳潗</option><option value="鍙傝€?>鍙傝€?/option><option value="涓嶉敊">涓嶉敊</option><option value="鍏朵粬">鍏朵粬</option></select>
+        <button class="btn btn-primary" id="uploadBtn" disabled>涓婁紶</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">鍥剧墖搴?/span>
+        <div style="display:flex;gap:8px">
+          <select class="select" id="filterCategory" style="width:140px;font-size:.8rem"><option value="">鍏ㄩ儴鍒嗙被</option><option value="鐢熸椿">鐢熸椿</option><option value="鏃呰">鏃呰</option><option value="缇庨">缇庨</option><option value="宸ヤ綔">宸ヤ綔</option><option value="涓汉绱犳潗">涓汉绱犳潗</option><option value="鍙傝€?>鍙傝€?/option><option value="涓嶉敊">涓嶉敊</option><option value="鍏朵粬">鍏朵粬</option></select>
+          <input type="text" class="input" id="searchImages" placeholder="鎼滅储鍥剧墖鈥? style="width:160px;font-size:.8rem">
+        </div>
+      </div>
+      <div id="galleryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:16px;margin-top:16px"></div>
+      <div id="galleryEmpty" style="text-align:center;padding:40px;color:var(--text3);display:none">杩樻病鏈夊浘鐗囷紝涓婁紶绗竴寮犲惂</div>
+    </div>
+  </section>
+</main>
+
+</div><!-- .app-body -->
+
+<div id="modalContainer"></div>
+<div id="toastContainer"></div>
+
+<script>
+// 鍏ㄥ眬閿欒澶勭悊
+window.onerror=function(msg,src,line,col,err){
+  console.error('JS Error:',msg,'at',src,line+':'+col);
+  try{var toastContainer=document.getElementById('toastContainer');if(!toastContainer)return false;var el=document.createElement('div');el.className='toast';el.textContent='閿欒: '+(msg+'').substring(0,50)+' (琛?+line+')';el.style.color='#f44';toastContainer.appendChild(el);setTimeout(function(){el.remove()},5000)}catch(e){}
+  return false;
+};
+
+(function(){
+'use strict';
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// CONFIG
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?let GITHUB_TOKEN = localStorage.getItem('dh-gh-token') || '';
+const GITHUB_USER = 'zwf1172165223-code';
+const GITHUB_DATA_REPO = 'daily-hub-data';
+const DATA_FILE = 'data.json';
+const SYNC_INTERVAL = 30000; // auto-sync every 30s
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// IndexedDB
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?const DB_NAME = 'DailyHubDB', DB_VERSION = 3;
+let db = null;
+const STORES = ['todos','accounts','events','sleeps','shopping','chores','bills','notes','goals','moods','images','addresses','mdnotes','materials','medias','customCats','diary'];
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e)=>{
+      const d = e.target.result;
+      const oldVersion = e.oldVersion;
+
+      // 浠庣増鏈?鍗囩骇鍒扮増鏈?锛氭坊鍔犳柊琛?      if(oldVersion < 2){
+        ['shopping','chores','bills','notes','goals','moods','images'].forEach(s=>{
+          if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id',autoIncrement:true});
+        });
+      }
+
+      // 鐗堟湰3锛氭坊鍔犳柊鍔熻兘琛?      if(oldVersion < 3){
+        ['addresses','mdnotes','materials','medias','customCats','diary'].forEach(s=>{
+          if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id',autoIncrement:true});
+        });
+      }
+
+      // 纭繚鎵€鏈夎〃閮藉瓨鍦?      STORES.forEach(s=>{
+        if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id',autoIncrement:true});
+      });
+    };
+    req.onsuccess = (e)=> resolve(e.target.result);
+    req.onerror = ()=> {
+      console.error('IndexedDB open failed:', req.error);
+      // 濡傛灉鐗堟湰鍗囩骇澶辫触锛屽皾璇曞垹闄ゆ棫鏁版嵁搴撻噸寤?      if(req.error && req.error.name==='VersionError'){
+        console.warn('鐗堟湰閿欒锛屽皾璇曞垹闄ゆ棫鏁版嵁搴?..');
+        indexedDB.deleteDatabase(DB_NAME).onsuccess=()=>{
+          console.log('鏃ф暟鎹簱宸插垹闄わ紝鍑嗗閲嶅缓...');
+          // 闄嶄綆鐗堟湰鍙烽噸寤?          const req2 = indexedDB.open(DB_NAME, DB_VERSION);
+          req2.onupgradeneeded = (e2)=>{
+            const d2=e2.target.result;
+            STORES.forEach(s=>{if(!d2.objectStoreNames.contains(s)) d2.createObjectStore(s,{keyPath:'id',autoIncrement:true})});
+          };
+          req2.onsuccess=(e2)=>resolve(e2.target.result);
+          req2.onerror=()=>reject(req2.error);
+        };
+      } else {
+        reject(req.error);
+      }
+    };
+  });
+}
+
+function getAll(store){return new Promise(r=>{if(!db){r([]);return}const tx=db.transaction(store,'readonly'),req=tx.objectStore(store).getAll();req.onsuccess=()=>r(req.result||[]);req.onerror=()=>r([])})}
+function add(store,item){return new Promise((res,rej)=>{if(!db){rej(new Error('鏁版嵁搴撴湭鍒濆鍖?));return}const tx=db.transaction(store,'readwrite'),req=tx.objectStore(store).add(item);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
+function put(store,item){return new Promise((res,rej)=>{if(!db){rej(new Error('鏁版嵁搴撴湭鍒濆鍖?));return}const tx=db.transaction(store,'readwrite'),req=tx.objectStore(store).put(item);req.onsuccess=()=>res();req.onerror=()=>rej(req.error)})}
+function remove(store,id){return new Promise((res,rej)=>{if(!db){rej(new Error('鏁版嵁搴撴湭鍒濆鍖?));return}const tx=db.transaction(store,'readwrite'),req=tx.objectStore(store).delete(id);req.onsuccess=()=>res();req.onerror=()=>rej(req.error)})}
+
+async function exportAll(){
+  const data = {};
+  for(const s of STORES) data[s] = await getAll(s);
+  return data;
+}
+
+async function importAll(data){
+  if(!db) return;
+  for(const s of STORES){
+    if(!data[s]) continue;
+    const tx = db.transaction(s,'readwrite'), store = tx.objectStore(s);
+    await new Promise(r=>{const req=store.clear();req.onsuccess=r});
+    for(const item of data[s]){
+      await new Promise(r=>{const req=store.add(item);req.onsuccess=r});
+    }
+  }
+}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// Encryption (Web Crypto API - AES-GCM)
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?const ENC_KEY_STR = 'daily-hub-sync-key-2024-v1.0-secure';
+
+async function getKey(){
+  const enc = new TextEncoder();
+  const keyData = enc.encode(ENC_KEY_STR);
+  const hash = await crypto.subtle.digest('SHA-256', keyData);
+  return crypto.subtle.importKey('raw', hash, {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+}
+
+async function encryptData(plaintext){
+  const key = await getKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = new TextEncoder();
+  const cipher = await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, enc.encode(plaintext));
+  return { iv: Array.from(iv), data: Array.from(new Uint8Array(cipher)) };
+}
+
+async function decryptData(encrypted){
+  const key = await getKey();
+  const iv = new Uint8Array(encrypted.iv);
+  const data = new Uint8Array(encrypted.data);
+  const decrypted = await crypto.subtle.decrypt({name:'AES-GCM',iv}, key, data);
+  return new TextDecoder().decode(decrypted);
+}
+
+async function toBase64(obj){
+  const json = JSON.stringify(obj);
+  const enc = new TextEncoder().encode(json);
+  let bin = '';
+  enc.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+
+async function fromBase64(b64){
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// GitHub Sync
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?function apiHeaders(){
+  return {
+    'Authorization':'token '+GITHUB_TOKEN,
+    'Accept':'application/vnd.github.v3+json'
+  };
+}
+
+async function getFileSha(){
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_DATA_REPO}/contents/${DATA_FILE}`,{headers:apiHeaders()});
+    if(!resp.ok) return null;
+    const json = await resp.json();
+    return json.sha;
+  }catch{return null}
+}
+
+async function pushToGitHub(content){
+  const sha = await getFileSha();
+  const body = {
+    message: 'Sync '+new Date().toISOString(),
+    content: content,
+    branch: 'main'
+  };
+  if(sha) body.sha = sha;
+  const resp = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_DATA_REPO}/contents/${DATA_FILE}`,{
+    method:'PUT', headers:apiHeaders(), body:JSON.stringify(body)
+  });
+  if(!resp.ok) throw new Error('Push failed: '+resp.status);
+  return resp.json();
+}
+
+async function pullFromGitHub(){
+  try{
+    const resp = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_DATA_REPO}/contents/${DATA_FILE}`,{headers:apiHeaders()});
+    if(!resp.ok) return null;
+    const json = await resp.json();
+    return json.content;
+  }catch{return null}
+}
+
+async function syncPush(){
+  setSyncStatus('syncing','鍚屾涓€?);
+  try{
+    const data = await exportAll();
+    const json = JSON.stringify(data);
+    const encrypted = await encryptData(json);
+    const b64 = await toBase64(encrypted);
+    await pushToGitHub(b64);
+    setSyncStatus('synced','宸插悓姝?);
+    setTimeout(()=>setSyncStatus('idle','寰呭悓姝?), 3000);
+    return true;
+  }catch(e){
+    if(e.message.includes('401')){
+      localStorage.removeItem('dh-gh-token'); GITHUB_TOKEN = '';
+      setSyncStatus('error','Token宸插け鏁堬紝鐐瑰嚮杩欓噷杈撳叆鏂癟oken');
+    }else{
+      setSyncStatus('error','鍚屾澶辫触: '+e.message);
+      setTimeout(()=>setSyncStatus('idle','寰呭悓姝?), 5000);
+    }
+    return false;
+  }
+}
+
+async function syncPull(){
+  setSyncStatus('syncing','鎷夊彇涓€?);
+  try{
+    const b64 = await pullFromGitHub();
+    if(!b64){setSyncStatus('idle','浜戠鏃犳暟鎹?);return false}
+    const encrypted = await fromBase64(b64);
+    const json = await decryptData(encrypted);
+    const data = JSON.parse(json);
+    await importAll(data);
+    setSyncStatus('synced','宸叉媺鍙?);
+    setTimeout(()=>setSyncStatus('idle','寰呭悓姝?), 3000);
+    return true;
+  }catch(e){
+    if(e.message.includes('401')){
+      localStorage.removeItem('dh-gh-token'); GITHUB_TOKEN = '';
+      setSyncStatus('error','Token宸插け鏁堬紝鐐瑰嚮杩欓噷杈撳叆鏂癟oken');
+    }else{
+      setSyncStatus('error','鎷夊彇澶辫触: '+e.message);
+      setTimeout(()=>setSyncStatus('idle','寰呭悓姝?), 5000);
+    }
+    return false;
+  }
+}
+
+function setSyncStatus(cls,label){
+  const dot=document.getElementById('syncDot'),lbl=document.getElementById('syncLabel');
+  const nbDot=document.getElementById('navbarSyncDot'),nbLbl=document.getElementById('navbarSyncLabel');
+  if(dot) dot.className='sync-status '+cls;
+  if(lbl) lbl.textContent=label;
+  if(nbDot) nbDot.className='navbar-sync-dot '+cls;
+  if(nbLbl) nbLbl.textContent=label;
+}
+
+// Click sync label to trigger token input
+document.getElementById('syncLabel').addEventListener('click',()=>{
+  const lbl = document.getElementById('syncLabel');
+  if(!GITHUB_TOKEN || (lbl && lbl.textContent.includes('Token宸插け鏁?))){
+    if(setupToken()){ syncPush(); }
+  }
+});
+document.getElementById('navbarSyncLabel').addEventListener('click',(e)=>{
+  e.stopPropagation();
+  const nbLbl = document.getElementById('navbarSyncLabel');
+  if(!GITHUB_TOKEN || (nbLbl && nbLbl.textContent.includes('Token宸插け鏁?))){
+    if(setupToken()){ syncPush(); }
+  }
+});
+document.getElementById('navbarSyncBtn').addEventListener('click',()=>{
+  const nbLbl = document.getElementById('navbarSyncLabel');
+  if(!GITHUB_TOKEN || (nbLbl && nbLbl.textContent.includes('Token宸插け鏁?))){
+    if(setupToken()){ syncPush(); }
+  }
+});
+
+// 鈹€鈹€鈹€ Theme 鈹€鈹€鈹€
+(function(){
+  const s=localStorage.getItem('dh-theme');
+  if(s==='dark'||(!s&&matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.setAttribute('data-theme','dark');
+})();
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle) themeToggle.addEventListener('click',()=>{
+  const c=document.documentElement.getAttribute('data-theme');
+  if(c==='dark'){document.documentElement.removeAttribute('data-theme');localStorage.setItem('dh-theme','light')}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('dh-theme','dark')}
+});
+const navbarThemeToggle=document.getElementById('navbarThemeToggle');
+if(navbarThemeToggle) navbarThemeToggle.addEventListener('click',()=>{
+  document.getElementById('themeToggle').click();
+});
+
+// 鈹€鈹€鈹€ Navigation (Sidebar) 鈹€鈹€鈹€
+function activateNavPage(pageName){
+  // Update sidebar
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const sidebarItem = document.querySelector('.nav-item[data-page="'+pageName+'"]');
+  if(sidebarItem) sidebarItem.classList.add('active');
+  // Update navbar
+  document.querySelectorAll('.navbar-nav-item').forEach(b=>b.classList.remove('active'));
+  const navbarItem = document.querySelector('.navbar-nav-item[data-page="'+pageName+'"]');
+  if(navbarItem) navbarItem.classList.add('active');
+  // Scroll navbar item into view
+  if(navbarItem) navbarItem.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  // Show page
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=safeGet('page-'+pageName);
+  if(page) page.classList.add('active');
+  if(pageName==='calendar') renderCalendar();
+  if(pageName==='ai'){
+    const chatInput=safeGet('chatInput');
+    if(chatInput) chatInput.focus();
+  }
+}
+
+// Sidebar navigation
+document.querySelectorAll('.nav-item:not(.locked)').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activateNavPage(btn.dataset.page);
+  });
+});
+
+// Top navbar navigation
+document.querySelectorAll('.navbar-nav-item').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activateNavPage(btn.dataset.page);
+  });
+});
+
+// 鈹€鈹€鈹€ Navbar Search (replaced by navbar nav - kept for backward compatibility) 鈹€鈹€鈹€
+
+// 鈹€鈹€鈹€ Safe DOM helpers 鈹€鈹€鈹€
+function safeGet(id){return document.getElementById(id)}
+function safeAddListener(id,event,callback){
+  const el=safeGet(id);
+  if(el) el.addEventListener(event,callback);
+  else console.warn('Element not found:',id);
+}
+
+// 鈹€鈹€鈹€ Toast 鈹€鈹€鈹€
+function toast(msg){
+  const el=document.createElement('div');el.className='toast';el.textContent=msg;
+  const container=safeGet('toastContainer');
+  if(container) container.appendChild(el);
+  setTimeout(()=>el.remove(),2200);
+}
+
+// 鈹€鈹€鈹€ Modal 鈹€鈹€鈹€
+function showModal(title,bodyHTML,footerHTML){
+  const c=document.getElementById('modalContainer');
+  if(!c){console.error('modalContainer not found');return}
+  c.innerHTML='<div class="modal-overlay" id="modalOverlay"><div class="modal"><div class="modal-header"><span class="modal-title">'+title+'</span><button class="btn-icon" id="modalCloseBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body">'+bodyHTML+'</div>'+(footerHTML?'<div class="modal-footer">'+footerHTML+'</div>':'')+'</div></div>';
+  const overlay=document.getElementById('modalOverlay');
+  const closeBtn=document.getElementById('modalCloseBtn');
+  if(overlay) overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
+  if(closeBtn) closeBtn.addEventListener('click',closeModal);
+  document.addEventListener('keydown',escClose);
+}
+function closeModal(){document.getElementById('modalContainer').innerHTML='';document.removeEventListener('keydown',escClose)}
+function escClose(e){if(e.key==='Escape')closeModal()}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// TODO MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function renderTodos(){
+  const todos=await getAll('todos');
+  const list=document.getElementById('todoList');
+  const active=todos.filter(t=>!t.done), done=todos.filter(t=>t.done);
+  const all=[...active,...done];
+  if(!all.length) list.innerHTML='<li style="text-align:center;padding:32px;color:var(--text3)">杩樻病鏈夊緟鍔炰簨椤癸紝鍦ㄤ笂鏂规坊鍔犱竴鏉″惂</li>';
+  else list.innerHTML=all.map(t=>'<li class="todo-item"><button class="todo-check '+(t.done?'done':'')+'" data-id="'+t.id+'" data-done="'+t.done+'"></button><span class="todo-text '+(t.done?'done':'')+'">'+esc(t.text)+'</span><span class="todo-cat">'+esc(t.category)+'</span><button class="btn-icon" data-del="'+t.id+'" title="鍒犻櫎" style="width:26px;height:26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  document.getElementById('todoSummary').innerHTML='<span>寰呭畬鎴?<strong>'+active.length+'</strong> 椤?/span><span>宸插畬鎴?<strong>'+done.length+'</strong> 椤?/span><span>鎬昏 <strong>'+todos.length+'</strong> 椤?/span>';
+  list.querySelectorAll('.todo-check').forEach(btn=>{btn.addEventListener('click',async()=>{const id=+btn.dataset.id,todo=todos.find(t=>t.id===id);if(todo){todo.done=!todo.done;await put('todos',todo);renderTodos();renderDashboard();markDirty()}})});
+  list.querySelectorAll('[data-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('todos',+btn.dataset.del);renderTodos();renderDashboard();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('todoAddBtn').addEventListener('click',async()=>{const input=document.getElementById('todoInput'),text=input.value.trim();if(!text)return;await add('todos',{text,category:document.getElementById('todoCat').value,done:false,createdAt:Date.now()});input.value='';renderTodos();renderDashboard();markDirty()});
+document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('todoAddBtn').click()});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// ACCOUNTING MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function renderAccounts(){
+  const accounts=await getAll('accounts');accounts.sort((a,b)=>b.createdAt-a.createdAt);
+  let inc=0,exp=0;accounts.forEach(a=>{if(a.type==='income')inc+=a.amount;else exp+=a.amount});
+  document.getElementById('acctSummary').innerHTML='<div class="acct-stat"><div class="acct-stat-value income">楼'+inc.toFixed(2)+'</div><div class="acct-stat-label">鎬绘敹鍏?/div></div><div class="acct-stat"><div class="acct-stat-value expense">楼'+exp.toFixed(2)+'</div><div class="acct-stat-label">鎬绘敮鍑?/div></div><div class="acct-stat"><div class="acct-stat-value" style="color:'+(inc-exp>=0?'var(--accent3)':'var(--accent2)')+'">楼'+(inc-exp).toFixed(2)+'</div><div class="acct-stat-label">缁撲綑</div></div>';
+  const list=document.getElementById('acctList');
+  const colors={'椁愰ギ':'oklch(0.6 0.16 30)','浜ら€?:'oklch(0.55 0.14 255)','璐墿':'oklch(0.55 0.14 300)','鎴跨':'oklch(0.5 0.1 200)','濞变箰':'oklch(0.6 0.14 50)','鍖荤枟':'oklch(0.5 0.15 20)','鏁欒偛':'oklch(0.55 0.16 160)','鍏朵粬':'oklch(0.5 0.01 85)'};
+  if(!accounts.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">杩樻病鏈夎璐﹁褰?/li>';
+  else list.innerHTML=accounts.map(a=>'<li class="acct-item"><div class="acct-item-left"><span class="acct-cat-dot" style="background:'+(colors[a.category]||'var(--text3)')+'"></span><span>'+esc(a.category)+(a.note?' 路 '+esc(a.note):'')+'</span></div><div style="display:flex;align-items:center;gap:8px"><span class="acct-amount '+a.type+'">'+(a.type==='income'?'+':'-')+'楼'+a.amount.toFixed(2)+'</span><button class="btn-icon" data-del-acct="'+a.id+'" style="width:24px;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></li>').join('');
+  list.querySelectorAll('[data-del-acct]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('accounts',+btn.dataset.delAcct);renderAccounts();renderDashboard();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('acctAddBtn').addEventListener('click',async()=>{const amount=parseFloat(document.getElementById('acctAmount').value);if(!amount||amount<=0){toast('璇疯緭鍏ユ湁鏁堥噾棰?);return}await add('accounts',{type:document.getElementById('acctType').value,amount,category:document.getElementById('acctCat').value,note:document.getElementById('acctNote').value.trim(),createdAt:Date.now()});document.getElementById('acctAmount').value='';document.getElementById('acctNote').value='';renderAccounts();renderDashboard();markDirty();toast('宸茶褰?)});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// CALENDAR MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?let calYear,calMonth;
+function renderCalendar(){
+  const now=new Date();
+  if(!calYear){calYear=now.getFullYear();calMonth=now.getMonth()}
+  document.getElementById('calMonth').textContent=calYear+'骞?'+(calMonth+1)+'鏈?;
+  const firstDay=new Date(calYear,calMonth,1).getDay(),daysInMonth=new Date(calYear,calMonth+1,0).getDate(),prevDays=new Date(calYear,calMonth,0).getDate();
+  let html=['鏃?,'涓€','浜?,'涓?,'鍥?,'浜?,'鍏?].map(d=>'<div class="calendar-day-header">'+d+'</div>').join('');
+  for(let i=firstDay-1;i>=0;i--) html+='<div class="calendar-day other-month">'+(prevDays-i)+'</div>';
+  for(let d=1;d<=daysInMonth;d++){const isToday=d===now.getDate()&&calMonth===now.getMonth()&&calYear===now.getFullYear(),ds=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');html+='<div class="calendar-day'+(isToday?' today':'')+'" data-date="'+ds+'">'+d+'</div>'}
+  const rem=42-(firstDay+daysInMonth);for(let d=1;d<=rem;d++) html+='<div class="calendar-day other-month">'+d+'</div>';
+  document.getElementById('calGrid').innerHTML=html;
+  getAll('events').then(events=>{document.querySelectorAll('.calendar-day[data-date]').forEach(day=>{if(events.some(e=>e.date===day.dataset.date))day.classList.add('has-event')})});
+  renderEvents();
+}
+async function renderEvents(){
+  const events=await getAll('events');events.sort((a,b)=>a.date.localeCompare(b.date));
+  const up=events.filter(e=>e.date>=todayStr()).slice(0,10);
+  const list=document.getElementById('eventList');
+  if(!up.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鏆傛棤鏃ョ▼锛岀偣鍑讳笂鏂规寜閽坊鍔?/li>';
+  else list.innerHTML=up.map(e=>'<li class="event-item"><span class="event-date">'+e.date+'</span><span class="event-text">'+esc(e.title)+'</span><button class="btn-icon" data-del-event="'+e.id+'" style="width:24px;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-del-event]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('events',+btn.dataset.delEvent);renderCalendar();renderDashboard();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('calPrev').addEventListener('click',()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}renderCalendar()});
+document.getElementById('calNext').addEventListener('click',()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}renderCalendar()});
+document.getElementById('eventAddBtn').addEventListener('click',()=>{
+  showModal('娣诲姞鏃ョ▼','<div style="display:flex;flex-direction:column;gap:10px"><input type="text" class="input" id="eventTitle" placeholder="鏃ョ▼鏍囬" maxlength="100"><input type="date" class="input" id="eventDate" value="'+todayStr()+'"></div>','<button class="btn btn-ghost" onclick="document.getElementById(\'modalOverlay\').click()">鍙栨秷</button><button class="btn btn-primary" id="eventSaveBtn">淇濆瓨</button>');
+  const saveBtn=document.getElementById('eventSaveBtn');
+  if(saveBtn) saveBtn.addEventListener('click',async()=>{
+    const t=document.getElementById('eventTitle')?.value?.trim(),d=document.getElementById('eventDate')?.value;
+    if(!t||!d){toast('璇峰～鍐欏畬鏁?);return}
+    await add('events',{title:t,date:d,createdAt:Date.now()});closeModal();renderCalendar();renderDashboard();markDirty();toast('鏃ョ▼宸叉坊鍔?)
+  });
+});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// SLEEP MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function renderSleep(){
+  const sleeps=await getAll('sleeps');sleeps.sort((a,b)=>b.date.localeCompare(a.date));
+  const recent=sleeps.slice(0,7);let t=0;recent.forEach(s=>t+=s.duration);
+  const avg=recent.length?Math.round(t/recent.length):0,ah=Math.floor(avg/60),am=avg%60;
+  const last=sleeps[0],ls=last?last.sleepStart+' 鈫?'+last.sleepEnd+'锛?+Math.floor(last.duration/60)+'h'+last.duration%60+'m锛?:'鏆傛棤璁板綍';
+  document.getElementById('sleepStats').innerHTML='<div class="sleep-stat-card"><div class="sleep-stat-value">'+ah+'h '+am+'m</div><div class="sleep-stat-label">杩?澶╁钩鍧囩潯鐪?/div></div><div class="sleep-stat-card"><div class="sleep-stat-value" style="font-size:1.2rem">'+ls+'</div><div class="sleep-stat-label">鏈€杩戜竴娆¤褰?/div></div>';
+  document.getElementById('sleepDate').value=todayStr();
+  const list=document.getElementById('sleepHistory');
+  if(!sleeps.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">杩樻病鏈変綔鎭褰?/li>';
+  else list.innerHTML=sleeps.slice(0,14).map(s=>'<li class="sleep-item"><span>'+s.date+'</span><span>'+s.sleepStart+' 鈫?'+s.sleepEnd+'</span><span class="sleep-duration">'+Math.floor(s.duration/60)+'h '+s.duration%60+'m</span><button class="btn-icon" data-del-sleep="'+s.id+'" style="width:24px;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-del-sleep]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('sleeps',+btn.dataset.delSleep);renderSleep();renderDashboard();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('sleepAddBtn').addEventListener('click',async()=>{const start=document.getElementById('sleepStart').value,end=document.getElementById('sleepEnd').value,date=document.getElementById('sleepDate').value;if(!start||!end||!date){toast('璇峰～鍐欏畬鏁?);return}const[sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);let d=eh*60+em-(sh*60+sm);if(d<=0)d+=1440;await add('sleeps',{sleepStart:start,sleepEnd:end,date,duration:d,createdAt:Date.now()});renderSleep();renderDashboard();markDirty();toast('鎵撳崱鎴愬姛')});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// AI CHAT MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?const chatMessages=document.getElementById('chatMessages'),chatInput=document.getElementById('chatInput');
+function addChatMsg(text,role){const div=document.createElement('div');div.className='chat-msg '+role;div.textContent=text;chatMessages.appendChild(div);chatMessages.scrollTop=chatMessages.scrollHeight}
+function aiRespond(input){const q=input.toLowerCase();if(q.includes('寰呭姙')||q.includes('todo')||q.includes('璁″垝'))return '濂界殑锛岃鎴戝府浣犳⒊鐞嗐€備綘鍙互鍦ㄣ€屽緟鍔炲蹇樸€嶉〉闈㈡煡鐪嬪綋鍓嶆墍鏈夊緟鍔炰簨椤广€傚缓璁寜浼樺厛绾ф帓鍒楋細\n\n1. 鍏堝鐞嗕粖澶╂埅姝㈢殑浜嬮」\n2. 鍐嶅畨鎺掗噸瑕佷絾涓嶇揣鎬ョ殑\n3. 鏈€鍚庡鐞嗛浂纰庡皬浜媆n\n闇€瑕佹垜甯綘鍒跺畾鍏蜂綋鐨勬椂闂村畨鎺掑悧锛?;if(q.includes('璁拌处')||q.includes('娑堣垂')||q.includes('鑺遍挶')||q.includes('鏀嚭'))return '浣犲彲浠ュ湪銆屾瀬绠€璁拌处銆嶉〉闈㈡煡鐪嬫敹鏀粺璁°€傚缓璁瘡鍛ㄥ洖椤句竴娆℃秷璐规儏鍐碉紝閲嶇偣鍏虫敞锛歕n\n- 椁愰ギ鍜岃喘鐗╂槸鍚﹁秴棰勭畻\n- 鏈夋病鏈変笉蹇呰鐨勮闃呮敮鍑篭n- 鏈湀缁撲綑鏄惁杈惧埌鐩爣\n\n鍏绘垚璁拌处涔犳儻鍚庯紝娑堣垂浼氭洿鏈夋剰璇嗐€?;if(q.includes('鐫＄湢')||q.includes('鏃╃潯')||q.includes('浣滄伅')||q.includes('澶辩湢'))return '鏀瑰杽鐫＄湢鍙互浠庤繖鍑犳柟闈㈠叆鎵嬶細\n\n1. 鍥哄畾鍏ョ潯鍜岃捣搴婃椂闂达紝鍛ㄦ湯涔熷敖閲忎繚鎸佷竴鑷碶n2. 鐫″墠1灏忔椂杩滅鎵嬫満灞忓箷\n3. 鍗у淇濇寔鍑夌埥銆侀粦鏆椼€佸畨闈橽n4. 涓嬪崍2鐐瑰悗閬垮厤鍜栧暋鍥燶n\n浣犲彲浠ュ湪銆屼綔鎭墦鍗°€嶉〉闈㈣褰曟瘡澶╃殑鐫＄湢锛岃瀵熻寰嬨€?;if(q.includes('鍛ㄦ湯')||q.includes('娲诲姩')||q.includes('鎺ㄨ崘'))return '鍛ㄦ湯鍙互璇曡瘯杩欎簺锛歕n\n- 鍘讳竴涓病鍘昏繃鐨勫叕鍥暎姝n- 鍋氫竴椤垮鏉傜殑鑿滅姃鍔宠嚜宸盶n- 鏁寸悊鎴块棿锛屾柇鑸嶇\n- 鐪嬩竴閮ㄦ敹钘忓凡涔呯殑鐢靛奖\n- 绾︽湅鍙嬪枬鏉挅鍟¤亰鑱婂ぉ\n\n閫変竴涓や欢灏卞ソ锛屼笉鐢ㄦ帓澶弧銆?;if(q.includes('浣犲ソ')||q.includes('鍡?)||q.includes('hi'))return '浣犲ソ锛佹湁浠€涔堟垜鍙互甯綘鐨勶紵';if(q.includes('璋㈣阿')||q.includes('鎰熻阿'))return '涓嶅姘旓紝闅忔椂鎵炬垜銆?;return '杩欐槸涓€涓ソ闂銆傜洰鍓嶆垜涓昏鑳藉府浣狅細\n\n- 姊崇悊寰呭姙浜嬮」鍜屾棩绋媆n- 鍒嗘瀽璁拌处鍜屾秷璐规儏鍐礬n- 鍒跺畾浣滄伅鍜屾棭鐫¤鍒抃n- 鎺ㄨ崘鏃ュ父娲诲姩鍜屽畨鎺抃n\n浣犲彲浠ヨ瘯璇曢棶鎴戣繖浜涙柟闈㈢殑闂銆傛湭鏉ユ帴鍏ュぇ妯″瀷鍚庯紝鎴戣兘鍥炵瓟鐨勮寖鍥翠細鏇村箍銆?}
+document.getElementById('chatSendBtn').addEventListener('click',()=>{const text=chatInput.value.trim();if(!text)return;addChatMsg(text,'user');chatInput.value='';setTimeout(()=>{addChatMsg(aiRespond(text),'ai')},400+Math.random()*600)});
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('chatSendBtn').click()});
+document.querySelectorAll('.chat-chip').forEach(chip=>{chip.addEventListener('click',()=>{chatInput.value=chip.textContent;document.getElementById('chatSendBtn').click()})});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// HOME-LIFE MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// Shopping
+async function renderShopping(){
+  const items=await getAll('shopping');items.sort((a,b)=>a.createdAt-b.createdAt);
+  const list=document.getElementById('shoppingList');
+  if(!items.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">璐墿娓呭崟涓虹┖</li>';
+  else list.innerHTML=items.map(i=>'<li class="todo-item"><button class="todo-check '+(i.done?'done':'')+'" data-shop-id="'+i.id+'"></button><span class="todo-text '+(i.done?'done':'')+'">'+esc(i.name)+' 脳'+i.qty+'</span><span class="todo-cat">'+esc(i.category)+'</span><button class="btn-icon" data-shop-del="'+i.id+'" style="width:26px;height:26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-shop-id]').forEach(btn=>{btn.addEventListener('click',async()=>{const id=+btn.dataset.shopId,item=items.find(i=>i.id===id);if(item){item.done=!item.done;await put('shopping',item);renderShopping();markDirty()}})});
+  list.querySelectorAll('[data-shop-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('shopping',+btn.dataset.shopDel);renderShopping();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('shoppingAddBtn').addEventListener('click',async()=>{
+  const name=document.getElementById('shoppingItem').value.trim(),qty=parseInt(document.getElementById('shoppingQty').value)||1;
+  if(!name){toast('璇疯緭鍏ョ墿鍝佸悕绉?);return}
+  await add('shopping',{name,qty,category:document.getElementById('shoppingCat').value,done:false,createdAt:Date.now()});
+  document.getElementById('shoppingItem').value='';document.getElementById('shoppingQty').value='';renderShopping();markDirty();
+});
+
+// Chores
+async function renderChores(){
+  const items=await getAll('chores');items.sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  const list=document.getElementById('choreList');
+  if(!items.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鏆傛棤瀹跺姟鎻愰啋</li>';
+  else list.innerHTML=items.map(i=>'<li class="todo-item"><button class="todo-check '+(i.done?'done':'')+'" data-chore-id="'+i.id+'"></button><span class="todo-text '+(i.done?'done':'')+'">'+esc(i.task)+'</span><span class="todo-cat">'+esc(i.frequency)+' 路 '+i.nextDate+'</span><button class="btn-icon" data-chore-del="'+i.id+'" style="width:26px;height:26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-chore-id]').forEach(btn=>{btn.addEventListener('click',async()=>{const id=+btn.dataset.choreId,item=items.find(i=>i.id===id);if(item){item.done=!item.done;await put('chores',item);renderChores();markDirty()}})});
+  list.querySelectorAll('[data-chore-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('chores',+btn.dataset.choreDel);renderChores();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('choreAddBtn').addEventListener('click',async()=>{
+  const task=document.getElementById('choreTask').value.trim(),freq=document.getElementById('choreFreq').value,next=document.getElementById('choreNext').value;
+  if(!task||!next){toast('璇峰～鍐欏畬鏁?);return}
+  await add('chores',{task,frequency:freq,nextDate:next,done:false,createdAt:Date.now()});
+  document.getElementById('choreTask').value='';renderChores();markDirty();
+});
+document.getElementById('choreNext').value=todayStr();
+
+// Bills
+async function renderBills(){
+  const items=await getAll('bills');items.sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  const list=document.getElementById('billList');
+  if(!items.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鏆傛棤缂磋垂鎻愰啋</li>';
+  else list.innerHTML=items.map(i=>'<li class="todo-item"><button class="todo-check '+(i.paid?'done':'')+'" data-bill-id="'+i.id+'"></button><span class="todo-text '+(i.paid?'done':'')+'">'+esc(i.name)+' 楼'+i.amount.toFixed(2)+'</span><span class="todo-cat">'+esc(i.type)+' 路 '+i.dueDate+'</span><button class="btn-icon" data-bill-del="'+i.id+'" style="width:26px;height:26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-bill-id]').forEach(btn=>{btn.addEventListener('click',async()=>{const id=+btn.dataset.billId,item=items.find(i=>i.id===id);if(item){item.paid=!item.paid;await put('bills',item);renderBills();markDirty()}})});
+  list.querySelectorAll('[data-bill-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('bills',+btn.dataset.billDel);renderBills();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('billAddBtn').addEventListener('click',async()=>{
+  const name=document.getElementById('billName').value.trim(),amount=parseFloat(document.getElementById('billAmount').value),due=document.getElementById('billDue').value;
+  if(!name||!amount||!due){toast('璇峰～鍐欏畬鏁?);return}
+  await add('bills',{name,amount,type:document.getElementById('billType').value,dueDate:due,paid:false,createdAt:Date.now()});
+  document.getElementById('billName').value='';document.getElementById('billAmount').value='';renderBills();markDirty();
+});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// STUDY MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// Timer
+let timerInterval=null,timerSeconds=1500,timerRunning=false,timerPaused=false;
+function updateTimerDisplay(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+document.getElementById('timerStartBtn').addEventListener('click',()=>{
+  if(timerRunning&&!timerPaused) return;
+  if(!timerRunning){timerSeconds=parseInt(document.getElementById('timerDuration').value)*60;updateTimerDisplay()}
+  timerRunning=true;timerPaused=false;
+  timerInterval=setInterval(()=>{
+    if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;timerPaused=false;toast('璁℃椂缁撴潫锛?);updateFocusStats(parseInt(document.getElementById('timerDuration').value));return}
+    timerSeconds--;updateTimerDisplay();
+  },1000);
+});
+document.getElementById('timerPauseBtn').addEventListener('click',()=>{if(timerRunning&&!timerPaused){clearInterval(timerInterval);timerPaused=true}});
+document.getElementById('timerResetBtn').addEventListener('click',()=>{clearInterval(timerInterval);timerRunning=false;timerPaused=false;timerSeconds=parseInt(document.getElementById('timerDuration').value)*60;updateTimerDisplay()});
+document.getElementById('timerDuration').addEventListener('change',()=>{if(!timerRunning){timerSeconds=parseInt(document.getElementById('timerDuration').value)*60;updateTimerDisplay()}});
+
+function updateFocusStats(minutes){
+  const today=localStorage.getItem('dh-focus-today')||'{}',week=localStorage.getItem('dh-focus-week')||'{}';
+  const todayData=JSON.parse(today),weekData=JSON.parse(week);
+  const dk=todayStr(),wk=getWeekKey();
+  todayData[dk]=(todayData[dk]||0)+minutes;weekData[wk]=(weekData[wk]||0)+minutes;
+  localStorage.setItem('dh-focus-today',JSON.stringify(todayData));localStorage.setItem('dh-focus-week',JSON.stringify(weekData));
+  document.getElementById('todayFocus').textContent=todayData[dk]||0;
+  document.getElementById('weekFocus').textContent=weekData[wk]||0;
+}
+function getWeekKey(){const d=new Date(),start=new Date(d);start.setDate(d.getDate()-d.getDay());return start.getFullYear()+'-W'+Math.ceil((start.getDate()+6)/7)}
+function loadFocusStats(){
+  const today=JSON.parse(localStorage.getItem('dh-focus-today')||'{}'),week=JSON.parse(localStorage.getItem('dh-focus-week')||'{}');
+  document.getElementById('todayFocus').textContent=today[todayStr()]||0;
+  document.getElementById('weekFocus').textContent=week[getWeekKey()]||0;
+}
+
+// Notes
+async function renderNotes(){
+  const notes=await getAll('notes');notes.sort((a,b)=>b.createdAt-a.createdAt);
+  const list=document.getElementById('noteList');
+  if(!notes.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鏆傛棤瀛︿範绗旇</li>';
+  else list.innerHTML=notes.map(n=>'<li class="todo-item" style="flex-direction:column;align-items:flex-start;gap:4px"><div style="display:flex;align-items:center;justify-content:space-between;width:100%"><span style="font-weight:600;font-size:.88rem">'+esc(n.title)+'</span><span class="todo-cat">'+esc(n.subject)+'</span></div><div style="font-size:.78rem;color:var(--text2);max-height:40px;overflow:hidden">'+esc(n.content.substring(0,80))+'</div><div style="display:flex;justify-content:space-between;width:100%;font-size:.7rem;color:var(--text3)"><span>'+new Date(n.createdAt).toLocaleString('zh-CN')+'</span><button class="btn-icon" data-note-del="'+n.id+'" style="width:22px;height:22px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></li>').join('');
+  list.querySelectorAll('[data-note-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('notes',+btn.dataset.noteDel);renderNotes();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('noteSaveBtn').addEventListener('click',async()=>{
+  const title=document.getElementById('noteTitle').value.trim(),content=document.getElementById('noteContent').value.trim();
+  if(!title||!content){toast('璇峰～鍐欐爣棰樺拰鍐呭');return}
+  await add('notes',{title,content,subject:document.getElementById('noteSubject').value,createdAt:Date.now()});
+  document.getElementById('noteTitle').value='';document.getElementById('noteContent').value='';renderNotes();markDirty();toast('绗旇宸蹭繚瀛?);
+});
+document.getElementById('noteClearBtn').addEventListener('click',()=>{document.getElementById('noteTitle').value='';document.getElementById('noteContent').value=''});
+
+// Goals
+async function renderGoals(){
+  const goals=await getAll('goals');goals.sort((a,b)=>a.deadline.localeCompare(b.deadline));
+  const list=document.getElementById('goalList');
+  if(!goals.length) list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鏆傛棤瀛︿範鐩爣</li>';
+  else list.innerHTML=goals.map(g=>'<li class="todo-item"><button class="todo-check '+(g.done?'done':'')+'" data-goal-id="'+g.id+'"></button><span class="todo-text '+(g.done?'done':'')+'">'+esc(g.text)+'</span><span class="todo-cat">'+esc(g.priority)+' 路 '+g.deadline+'</span><button class="btn-icon" data-goal-del="'+g.id+'" style="width:26px;height:26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-goal-id]').forEach(btn=>{btn.addEventListener('click',async()=>{const id=+btn.dataset.goalId,goal=goals.find(g=>g.id===id);if(goal){goal.done=!goal.done;await put('goals',goal);renderGoals();markDirty()}})});
+  list.querySelectorAll('[data-goal-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('goals',+btn.dataset.goalDel);renderGoals();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('goalAddBtn').addEventListener('click',async()=>{
+  const text=document.getElementById('goalText').value.trim(),deadline=document.getElementById('goalDeadline').value;
+  if(!text||!deadline){toast('璇峰～鍐欏畬鏁?);return}
+  await add('goals',{text,deadline,priority:document.getElementById('goalPriority').value,done:false,createdAt:Date.now()});
+  document.getElementById('goalText').value='';renderGoals();markDirty();
+});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// RELAX MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// Mood
+let selectedMood=3;
+document.querySelectorAll('.mood-btn').forEach(btn=>{btn.addEventListener('click',()=>{selectedMood=+btn.dataset.mood;document.querySelectorAll('.mood-btn').forEach(b=>b.style.transform='scale(1)');btn.style.transform='scale(1.3)'})});
+document.getElementById('moodDate').value=todayStr();
+
+async function renderMoods(){
+  const moods=await getAll('moods');moods.sort((a,b)=>a.date.localeCompare(b.date));
+  const chart=document.getElementById('moodChart');
+  if(!moods.length){chart.innerHTML='<span style="color:var(--text3);font-size:.8rem">鏆傛棤蹇冩儏璁板綍</span>';return}
+  const recent=moods.slice(-14),max=5;
+  chart.innerHTML=recent.map(m=>'<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:24px"><div style="width:100%;height:'+(m.mood/max*100)+'px;background:oklch(0.55 0.14 '+(m.mood*60)+');border-radius:4px 4px 0 0;transition:height 300ms ease-out"></div><span style="font-size:.55rem;color:var(--text3)">'+m.date.slice(5)+'</span></div>').join('');
+}
+document.getElementById('moodSaveBtn').addEventListener('click',async()=>{
+  const note=document.getElementById('moodNote').value.trim(),date=document.getElementById('moodDate').value;
+  if(!date){toast('璇烽€夋嫨鏃ユ湡');return}
+  await add('moods',{mood:selectedMood,note,date,createdAt:Date.now()});
+  document.getElementById('moodNote').value='';renderMoods();markDirty();toast('蹇冩儏宸茶褰?);
+});
+document.getElementById('moodClearBtn').addEventListener('click',()=>{document.getElementById('moodNote').value=''});
+
+// Music
+let musicPlaying=false,musicTimer=null,musicSeconds=0;
+const musicTracks={nature:'鑷劧鐧藉櫔闊?,rain:'闆ㄥ０',piano:'閽㈢惔鏇?,ocean:'娴锋氮'};
+document.getElementById('musicToggleBtn').addEventListener('click',()=>{
+  musicPlaying=!musicPlaying;
+  document.getElementById('musicToggleBtn').textContent=musicPlaying?'鈴?鏆傚仠':'鈻?鎾斁';
+  if(musicPlaying){musicTimer=setInterval(()=>{musicSeconds++;if(musicSeconds>=300){musicSeconds=0;musicPlaying=false;clearInterval(musicTimer);document.getElementById('musicToggleBtn').textContent='鈻?鎾斁'}updateMusicUI()},1000)}
+  else{clearInterval(musicTimer)}
+});
+function updateMusicUI(){
+  const m=Math.floor(musicSeconds/60),s=musicSeconds%60;
+  document.getElementById('musicTime').textContent=m+':'+String(s).padStart(2,'0')+' / 5:00';
+  document.getElementById('musicProgress').style.width=(musicSeconds/300*100)+'%';
+}
+document.getElementById('musicSelect').addEventListener('change',()=>{
+  const v=document.getElementById('musicSelect').value;
+  document.getElementById('musicTitle').textContent=musicTracks[v];
+  musicSeconds=0;updateMusicUI();
+});
+document.getElementById('musicPrevBtn').addEventListener('click',()=>{musicSeconds=Math.max(0,musicSeconds-30);updateMusicUI()});
+document.getElementById('musicNextBtn').addEventListener('click',()=>{musicSeconds=Math.min(300,musicSeconds+30);updateMusicUI()});
+
+// Game
+let gameActive=false,gameScore=0,gameTime=60,gameInterval=null,gameTarget=null;
+document.getElementById('gameStartBtn').addEventListener('click',()=>{
+  if(gameActive) return;
+  gameActive=true;gameScore=0;gameTime=60;
+  document.getElementById('gameScore').textContent='0';document.getElementById('gameTime').textContent='60';
+  document.getElementById('gameStartBtn').textContent='娓告垙涓€?;
+  const canvas=document.getElementById('gameCanvas');
+  canvas.innerHTML='';
+  gameTarget=document.createElement('div');
+  gameTarget.style.cssText='width:50px;height:50px;background:var(--accent);border-radius:50%;cursor:pointer;position:relative;transition:all 100ms ease-out';
+  gameTarget.addEventListener('click',()=>{gameScore++;document.getElementById('gameScore').textContent=gameScore;moveTarget()});
+  canvas.appendChild(gameTarget);
+  moveTarget();
+  gameInterval=setInterval(()=>{gameTime--;document.getElementById('gameTime').textContent=gameTime;if(gameTime<=0){endGame()}},1000);
+});
+function moveTarget(){
+  if(!gameTarget) return;
+  const canvas=document.getElementById('gameCanvas'),w=canvas.clientWidth-50,h=canvas.clientHeight-50;
+  gameTarget.style.left=Math.random()*w+'px';gameTarget.style.top=Math.random()*h+'px';
+}
+function endGame(){
+  gameActive=false;clearInterval(gameInterval);
+  document.getElementById('gameStartBtn').textContent='寮€濮嬫父鎴?;
+  document.getElementById('gameCanvas').innerHTML='<span style="color:var(--text2)">娓告垙缁撴潫锛佸緱鍒? '+gameScore+'</span>';
+  toast('娓告垙缁撴潫锛佸緱鍒? '+gameScore);
+}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// GALLERY MODULE
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?let pendingFiles=[];
+const uploadArea=document.getElementById('uploadArea'),fileInput=document.getElementById('fileInput');
+
+// 娴嬭瘯鎸夐挳鏄惁瀛樺湪
+console.log('uploadBtn鍏冪礌:', document.getElementById('uploadBtn'));
+console.log('uploadArea鍏冪礌:', uploadArea);
+console.log('fileInput鍏冪礌:', fileInput);
+
+function handleFiles(files){
+  console.log('handleFiles琚皟鐢紝鏂囦欢鏁伴噺:', files.length);
+  pendingFiles=Array.from(files).filter(f=>f.type.startsWith('image/'));
+  console.log('杩囨护鍚庣殑鍥剧墖鏁伴噺:', pendingFiles.length);
+  if(!pendingFiles.length){toast('璇烽€夋嫨鍥剧墖鏂囦欢');return}
+  const uploadBtn=document.getElementById('uploadBtn');
+  uploadBtn.disabled=false;
+  uploadBtn.textContent='涓婁紶 ('+pendingFiles.length+'寮?';
+  toast('宸查€夋嫨 '+pendingFiles.length+' 寮犲浘鐗?);
+}
+
+uploadArea.addEventListener('click',()=>fileInput.click());
+uploadArea.addEventListener('dragover',e=>{e.preventDefault();uploadArea.style.borderColor='var(--accent)'});
+uploadArea.addEventListener('dragleave',()=>{uploadArea.style.borderColor='var(--border)'});
+uploadArea.addEventListener('drop',e=>{e.preventDefault();uploadArea.style.borderColor='var(--border)';handleFiles(e.dataTransfer.files)});
+fileInput.addEventListener('change',()=>handleFiles(fileInput.files));
+
+document.getElementById('uploadBtn').addEventListener('click',async()=>{
+  console.log('涓婁紶鎸夐挳琚偣鍑伙紝pendingFiles:', pendingFiles.length);
+  toast('涓婁紶鎸夐挳琚偣鍑伙紝寮€濮嬪鐞?..');
+  
+  if(!pendingFiles.length){toast('娌℃湁閫夋嫨鍥剧墖');return}
+  
+  // 妫€鏌ユ暟鎹簱鏄惁灏辩华
+  if(!db){
+    toast('鏁版嵁搴撴湭鍒濆鍖栵紝璇峰埛鏂伴〉闈?);
+    return;
+  }
+  
+  const title=document.getElementById('imageTitle').value.trim(),category=document.getElementById('imageCategory').value;
+  const total=pendingFiles.length;
+  try{
+    for(let i=0;i<pendingFiles.length;i++){
+      const file=pendingFiles[i];
+      const reader=new FileReader();
+      document.getElementById('uploadBtn').textContent='涓婁紶涓?('+(i+1)+'/'+total+')';
+      await new Promise(resolve=>{
+        reader.onload=async()=>{
+          try{
+            await add('images',{title:title||file.name,data:reader.result,category,createdAt:Date.now()});
+            console.log('鍥剧墖宸蹭繚瀛?', file.name);
+            toast('宸蹭繚瀛? '+file.name);
+          }catch(err){
+            console.error('淇濆瓨鍥剧墖澶辫触:', err);
+            toast('淇濆瓨澶辫触: '+file.name);
+          }
+          resolve();
+        };
+        reader.onerror=()=>{console.error('璇诲彇鏂囦欢澶辫触:', file.name);resolve()};
+        reader.readAsDataURL(file);
+      });
+    }
+    pendingFiles=[];document.getElementById('uploadBtn').disabled=true;document.getElementById('uploadBtn').textContent='涓婁紶';
+    document.getElementById('imageTitle').value='';fileInput.value='';
+    await renderGallery();markDirty();toast('涓婁紶瀹屾垚');
+  }catch(err){
+    console.error('涓婁紶杩囩▼鍑洪敊:', err);
+    toast('涓婁紶澶辫触: '+err.message);
+    document.getElementById('uploadBtn').textContent='涓婁紶 ('+total+'寮?';
+  }
+});
+
+async function renderGallery(){
+  const images=await getAll('images');images.sort((a,b)=>b.createdAt-a.createdAt);
+  const filter=document.getElementById('filterCategory').value,search=document.getElementById('searchImages').value.toLowerCase();
+  let filtered=images;
+  if(filter) filtered=filtered.filter(i=>i.category===filter);
+  if(search) filtered=filtered.filter(i=>(i.title||'').toLowerCase().includes(search));
+  const grid=document.getElementById('galleryGrid'),empty=document.getElementById('galleryEmpty');
+  if(!filtered.length){grid.innerHTML='';empty.style.display='block';return}
+  empty.style.display='none';
+  grid.innerHTML=filtered.map(i=>'<div style="position:relative;border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:1;background:var(--surface2);cursor:pointer" data-img-id="'+i.id+'"><img src="'+i.data+'" alt="'+esc(i.title||'')+'" style="width:100%;height:100%;object-fit:cover" loading="lazy"><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,oklch(0 0 0/.6));padding:8px;display:flex;justify-content:space-between;align-items:center"><span style="color:#fff;font-size:.75rem">'+esc(i.title||'鏃犳爣棰?)+'</span><span style="color:oklch(1 1 0/.7);font-size:.65rem">'+esc(i.category)+'</span></div><button class="btn-icon" data-img-del="'+i.id+'" style="position:absolute;top:4px;right:4px;width:24px;height:24px;background:oklch(0 0 0/.5);border-radius:50%;color:#fff" onclick="event.stopPropagation()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>').join('');
+  grid.querySelectorAll('[data-img-id]').forEach(el=>{el.addEventListener('click',()=>{const img=filtered.find(i=>i.id===+el.dataset.imgId);if(img) showModal(img.title||'鍥剧墖棰勮','<img src="'+img.data+'" style="width:100%;max-height:70vh;object-fit:contain;border-radius:var(--radius-sm)"><div style="font-size:.8rem;color:var(--text2);margin-top:8px">鍒嗙被: '+esc(img.category)+' 路 '+new Date(img.createdAt).toLocaleString('zh-CN')+'</div>','<button class="btn btn-ghost" onclick="document.getElementById(\'modalOverlay\').click()">鍏抽棴</button>')})});
+  grid.querySelectorAll('[data-img-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('images',+btn.dataset.imgDel);renderGallery();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('filterCategory').addEventListener('change',renderGallery);
+document.getElementById('searchImages').addEventListener('input',renderGallery);
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// 鍦板潃绨?// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function renderAddresses(){
+  const list=document.getElementById('addressList'),items=await getAll('addresses');
+  if(!items.length){list.innerHTML='<li style="text-align:center;padding:24px;color:var(--text3)">鍦板潃绨夸负绌?/li>';return}
+  list.innerHTML=items.map(i=>'<li style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:500">'+esc(i.name)+' <span style="font-size:.75rem;color:var(--text2);background:var(--surface2);padding:2px 6px;border-radius:4px;margin-left:6px">'+esc(i.type)+'</span></div><div style="font-size:.8rem;color:var(--text2)">'+esc(i.phone)+'</div><div style="font-size:.8rem;color:var(--text3);max-width:400px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(i.addr)+'</div></div><button class="btn-icon" data-address-del="'+i.id+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></li>').join('');
+  list.querySelectorAll('[data-address-del]').forEach(btn=>{btn.addEventListener('click',async()=>{await remove('addresses',+btn.dataset.addressDel);renderAddresses();markDirty();toast('宸插垹闄?)})});
+}
+document.getElementById('addressAddBtn').addEventListener('click',async()=>{
+  const name=document.getElementById('addressName').value.trim(),phone=document.getElementById('addressPhone').value.trim(),addr=document.getElementById('addressAddr').value.trim(),type=document.getElementById('addressType').value;
+  if(!name||!phone||!addr) return toast('璇峰～鍐欏畬鏁翠俊鎭?);
+  await add('addresses',{name,phone,addr,type,createdAt:Date.now()});
+  document.getElementById('addressName').value='';document.getElementById('addressPhone').value='';document.getElementById('addressAddr').value='';
+  renderAddresses();markDirty();toast('鍦板潃宸蹭繚瀛?);
+});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// TOKEN SETUP
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?function setupToken(){
+  if(!GITHUB_TOKEN){
+    const token = prompt('璇疯緭鍏?GitHub Token锛堢敤浜庝簯鍚屾锛夛細');
+    if(token){
+      GITHUB_TOKEN = token;
+      localStorage.setItem('dh-gh-token', token);
+      toast('Token宸蹭繚瀛?);
+      return true;
+    } else {
+      toast('鏈彁渚汿oken锛屽悓姝ュ姛鑳藉皢涓嶅彲鐢?);
+      return false;
+    }
+  }
+  return true;
+}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// SYNC CONTROLS
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?let dirty = false;
+let syncTimer = null;
+
+function markDirty(){ dirty = true; }
+
+async function autoSync(){
+  if(!dirty) return;
+  if(!GITHUB_TOKEN) return;
+  dirty = false;
+  await syncPush();
+}
+
+document.getElementById('syncPushBtn').addEventListener('click',async()=>{dirty=false;if(!setupToken()) return;await syncPush()});
+document.getElementById('syncPullBtn').addEventListener('click',async()=>{if(!setupToken()) return;await syncPull();renderTodos();renderAccounts();renderSleep();renderCalendar();renderShopping();renderChores();renderBills();renderNotes();renderGoals();renderMoods();renderGallery();renderDashboard()});
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// 棣栭〉鐪嬫澘
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function renderDashboard(){
+  // 鏇存柊鏃ユ湡
+  const now=new Date();
+  document.getElementById('homeDate').textContent=now.toLocaleDateString('zh-CN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  
+  // 1. 寰呭姙瀹屾垚鐜?  const todos=await getAll('todos');
+  const total=todos.length;
+  const done=todos.filter(t=>t.done).length;
+  const percent=total?Math.round((done/total)*100):0;
+  document.getElementById('dashTodoValue').textContent=percent+'%';
+  document.getElementById('dashTodoBar').style.width=percent+'%';
+  document.getElementById('dashTodoDetail').textContent=`${done}/${total} 宸插畬鎴恅;
+  
+  // 2. 鏈湀鏀舵敮
+  const accounts=await getAll('accounts');
+  const thisMonth=now.getFullYear()+'-'+(now.getMonth()+1).toString().padStart(2,'0');
+  const monthAccts=accounts.filter(a=>a.date.startsWith(thisMonth));
+  const income=monthAccts.filter(a=>a.type==='income').reduce((sum,a)=>sum+a.amount,0);
+  const expense=monthAccts.filter(a=>a.type==='expense').reduce((sum,a)=>sum+a.amount,0);
+  const balance=income-expense;
+  document.getElementById('dashAcctValue').textContent='楼'+balance.toFixed(2);
+  // 鏌辩姸鍥?  const chartEl=document.getElementById('dashAcctChart');
+  const cats=['椁愰ギ','浜ら€?,'璐墿','鎴跨','濞变箰','鍖荤枟','鏁欒偛','鍏朵粬'];
+  const catData=cats.map(cat=>monthAccts.filter(a=>a.category===cat&&a.type==='expense').reduce((sum,a)=>sum+a.amount,0));
+  const max=Math.max(...catData,1);
+  chartEl.innerHTML=cats.map((cat,i)=>`<div class="dash-bar" style="height:${(catData[i]/max)*60}px;background:${i%2===0?'var(--mod-acct)':'var(--mod-cal)'}" title="${cat}: 楼${catData[i].toFixed(2)}"></div>`).join('');
+  
+  // 3. 浠婃棩鏃ョ▼
+  const events=await getAll('events');
+  const todayStr=now.toISOString().split('T')[0];
+  const todayEvents=events.filter(e=>e.date===todayStr).sort((a,b)=>a.time.localeCompare(b.time));
+  const scheduleList=document.getElementById('dashScheduleList');
+  if(todayEvents.length){
+    scheduleList.innerHTML=todayEvents.map(e=>`<li><span class="dash-schedule-time">${e.time}</span><span class="dash-schedule-title">${esc(e.title)}</span></li>`).join('');
+  }else{
+    scheduleList.innerHTML='<li style="text-align:center;color:var(--text3);font-size:.8rem;padding:12px">浠婃棩鏃犳棩绋嬪畨鎺?/li>';
+  }
+  
+  // 4. 浣滄伅鎵撳崱杩涘害
+  const sleeps=await getAll('sleeps');
+  const thisWeek=()=>{
+    const start=new Date(now);start.setDate(now.getDate()-now.getDay());start.setHours(0,0,0,0);
+    const end=new Date(start);end.setDate(start.getDate()+6);end.setHours(23,59,59,999);
+    return sleeps.filter(s=>s.date>=start.toISOString().split('T')[0]&&s.date<=end.toISOString().split('T')[0]);
+  }();
+  const weekCount=thisWeek.length;
+  const target=7;
+  const sleepPercent=Math.round((weekCount/target)*100);
+  document.getElementById('dashSleepValue').textContent=weekCount+'/'+target;
+  document.getElementById('dashSleepBar').style.width=sleepPercent+'%';
+  document.getElementById('dashSleepDetail').textContent=`鏈懆宸叉墦鍗?${weekCount} 澶ー;
+  
+  // 5. 蹇€熸搷浣?  const quickActions=document.getElementById('quickActions');
+  const actions=[
+    {icon:'馃摑',text:'娣诲姞寰呭姙',page:'todo',color:'var(--mod-todo)'},
+    {icon:'馃挵',text:'璁颁竴绗?,page:'accounting',color:'var(--mod-acct)'},
+    {icon:'馃搮',text:'娣诲姞鏃ョ▼',page:'calendar',color:'var(--mod-cal)'},
+    {icon:'馃寵',text:'鐫＄湢鎵撳崱',page:'sleep',color:'var(--mod-sleep)'}
+  ];
+  quickActions.innerHTML=actions.map(a=>`<button class="quick-action" data-page="${a.page}" style="--btn-color:${a.color}">${a.icon}<span>${a.text}</span></button>`).join('');
+  quickActions.querySelectorAll('.quick-action').forEach(btn=>{btn.addEventListener('click',()=>{activateNavPage(btn.dataset.page)})});
+  
+  // 6. 姣忔棩娌绘剤鐭彞
+  const quotes=[
+    {text:'浠婂ぉ涔熸槸鍊煎緱鏈熷緟鐨勪竴澶╋紝鎱㈡參鏉ワ紝姣旇緝蹇€?,author:'鈥斺€?灏忛┈'},
+    {text:'涓嶅繀杩借刀鍒汉鐨勮剼姝ワ紝浣犺嚜鏈変綘鐨勮妭濂忓拰椋庢櫙銆?,author:'鈥斺€?灏忛┈'},
+    {text:'绱簡灏变紤鎭紝浣嗕笉瑕佹斁寮冦€備紤鎭槸涓轰簡璧版洿杩滅殑璺€?,author:'鈥斺€?灏忛┈'},
+    {text:'姣忎竴涓井灏忕殑杩涙锛岄兘鍊煎緱琚湅瑙佸拰搴嗙銆?,author:'鈥斺€?灏忛┈'},
+    {text:'浠婂ぉ浣犲姫鍔涗簡锛屽氨鏄渶妫掔殑涓€澶┿€?,author:'鈥斺€?灏忛┈'}
+  ];
+  const quote=quotes[now.getDate()%quotes.length];
+  document.getElementById('dashQuoteText').textContent=quote.text;
+  document.getElementById('dashQuoteAuthor').textContent=quote.author;
+}
+
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?// INIT
+// 鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?async function init(){
+  try{
+    db = await openDB();
+    
+    // Check if token exists on init
+    if(!GITHUB_TOKEN){
+      setSyncStatus('idle','鐐瑰嚮鍚屾鏍忚緭鍏oken');
+    } else {
+      // Pull first, then render
+      setSyncStatus('syncing','鎷夊彇浜戠鏁版嵁鈥?);
+      const pulled = await syncPull();
+      if(!pulled) setSyncStatus('idle','寰呭悓姝?);
+    }
+    
+    await Promise.all([renderTodos(),renderAccounts(),renderSleep(),renderShopping(),renderChores(),renderBills(),renderNotes(),renderGoals(),renderMoods(),renderGallery(),renderAddresses(),renderDashboard()]);
+    loadFocusStats();
+    // Start auto-sync
+    syncTimer = setInterval(autoSync, SYNC_INTERVAL);
+  }catch(err){
+    console.error('Init failed:', err);
+    setSyncStatus('error','鍒濆鍖栧け璐? ' + err.message);
+    toast('鍒濆鍖栧け璐ワ紝璇峰埛鏂伴〉闈?);
+  }
+}
+
+init();
+})();
+</script>
+</body>
+</html>
